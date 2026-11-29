@@ -14,41 +14,20 @@ from ..tasks.generic_update_state_db_file import init_task__generic_update_state
 from ..tasks.generic_parse_imported_db_file import init_task__generic_parse_imported_db_file
 
 from ..tasks.ad_populate_beatmapsets import init_task__populate_beatmapsets
-from ..tasks.ad_populate_beatmapsets_api import init_task__populate_beatmapsets_api
 from ..tasks.ae_populate_beatmaps import init_task__populate_beatmaps
-from ..tasks.ae_populate_beatmaps_api import init_task__populate_beatmaps_api
 from ..tasks.ah_populate_star_ratings import init_task__populate_beatmap_star_ratings
-from ..tasks.ah_populate_star_ratings_api import init_task__populate_beatmap_star_ratings_api
 
 from ..tasks.afa_populate_collections import init_task__populate_collections
 from ..tasks.afb_populate_collection_items import init_task__populate_collection_items
 
 from ..tasks.ag_populate_scores import init_task__populate_scores
-from ..tasks.ag_populate_scores_api import init_task__populate_scores_api
-
-from ..tasks.aia_populate_packs_api import init_task__populate_packs_api
-from ..tasks.aib_populate_pack_items_api import init_task__populate_pack_items_api
 
 
-def full_import(user_id: int):
+def run_job__stable_import():
     with SessionMaker() as session:
-        # run_job__osu_db_file_import(session)
-        # run_job__collection_db_file_import(session)
-        # run_job__scores_db_file_import(session)
-        run_job__api_import(user_id, session)
-
-
-def run_job__api_import(user_id: int, session: Session):
-    job = Job('job__osu_db_file_import')
-    job.to_execute = [
-        init_task__populate_beatmapsets_api(session=session, force_refresh=False),
-        init_task__populate_beatmaps_api(session=session, force_refresh=False),
-        init_task__populate_packs_api(session=session, force_refresh=False),
-        init_task__populate_pack_items_api(session=session, force_refresh=False),
-        init_task__populate_beatmap_star_ratings_api(session=session, force_refresh=False),
-        init_task__populate_scores_api(user_id=user_id, session=session, force_refresh=False),
-    ]
-    job.run()
+        run_job__osu_db_file_import(session)
+        run_job__collection_db_file_import(session)
+        run_job__scores_db_file_import(session)
 
 
 def run_job__osu_db_file_import(session: Session):
@@ -77,7 +56,6 @@ def run_job__osu_db_file_import(session: Session):
             init_task__populate_beatmapsets(session=session, force_refresh=False),
             init_task__populate_beatmaps(session=session, force_refresh=False),
             init_task__populate_beatmap_star_ratings(session=session, force_refresh=False),
-            # init_task__populate_beatmap_star_ratings_api(session=session, force_refresh=False),
         ]
         job.run()
 
@@ -137,3 +115,8 @@ def run_job__scores_db_file_import(session: Session):
             init_task__populate_scores(session, force_refresh=False)
         ]
         job.run()
+
+
+if __name__ == '__main__':
+    with SessionMaker() as session:
+        run_job__stable_import(session)

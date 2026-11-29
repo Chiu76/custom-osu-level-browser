@@ -1,9 +1,6 @@
 import sys
-import os
 
-from dotenv import load_dotenv
-
-from src.ingestion.jobs.full_import import full_import
+from backend.src.ingestion.jobs.stable_import import full_import
 
 from .db import Model, engine
 from .models.state import State
@@ -13,8 +10,6 @@ from .models.scores import Score
 
 
 if __name__ == '__main__':
-    
-
     if len(sys.argv) > 1:
         if sys.argv[1] == 'update_db':
             Model.metadata.create_all(engine)
@@ -22,5 +17,4 @@ if __name__ == '__main__':
             Model.metadata.drop_all(engine)
             Model.metadata.create_all(engine)
     
-    load_dotenv()
-    full_import(os.getenv('USER_ID'))
+    full_import()

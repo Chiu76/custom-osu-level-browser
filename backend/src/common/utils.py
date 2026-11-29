@@ -45,6 +45,18 @@ scores_db_file_name = 'scores'
 SCORES_DB_FILE_PATH = _get_file_path(OSU_DIRECTORY, scores_db_file_name, 'db')
 
 
+def get_beatmap_user_scores_dir(user_id: int) -> Path:
+    beatmap_scores_user_dir = PROJECT_DIR / 'data' / 'beatmap_user_scores' / str(user_id)
+    beatmap_scores_user_dir.mkdir(parents=True, exist_ok=True)
+    return beatmap_scores_user_dir
+
+
+def get_beatmap_user_playcounts_dir() -> Path:
+    beatmap_user_playcounts_dir = PROJECT_DIR / 'data' / 'beatmap_user_playcounts'
+    beatmap_user_playcounts_dir.mkdir(parents=True, exist_ok=True)
+    return beatmap_user_playcounts_dir
+
+
 def get_state__db_file_hash(
     db_file_type: Literal['osu!', 'collection', 'scores'], 
     session: Session,

@@ -152,8 +152,16 @@ def get_mod_value(mod: MODS_FIELDS | MODS_FIELDS_ALTERNATIVES) -> int:
     return mod_values[mod]
 
 
-def get_mods_value(mods: list[MODS_FIELDS | MODS_FIELDS_ALTERNATIVES]) -> int:
-    return sum([get_mod_value(mod.lower()) for mod in mods])
+def get_mods_value(mods: list[MODS_FIELDS | MODS_FIELDS_ALTERNATIVES] | str) -> int:
+    if type(mods) == list:
+        return sum([get_mod_value(mod.lower()) for mod in mods])
+    elif type(mods) == str:
+        ## todo: find out why sometimes the API returns the mods as a string of mods
+        mods_list = []
+        for found_mod in MODS_FIELDS_ALTERNATIVES:
+            if str(found_mod) in mods.lower():
+                mods_list.append(str(found_mod))
+        return get_mods_value(mods_list)
 
 
 def apply_mods(
