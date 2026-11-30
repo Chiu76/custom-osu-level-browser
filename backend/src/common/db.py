@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 
-from sqlalchemy import create_engine, MetaData, text
+from sqlalchemy import create_engine, MetaData
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 load_dotenv()
@@ -35,18 +35,18 @@ class ModelOADC(DeclarativeBase):
     })
 
 
-osu_api_data_cache_db_path = os.getenv('OSU_API_DATA_CACHE_DB_PATH')
+oadc_db_path = os.getenv('OSU_API_DATA_CACHE_DB_PATH')
 
-if osu_api_data_cache_db_path is not None:
-    url = f'sqlite:///{osu_api_data_cache_db_path}'
-    osu_api_data_cache_engine = create_engine(
+if oadc_db_path is not None:
+    url = f'sqlite:///{oadc_db_path}'
+    oadc_engine = create_engine(
         url=url,
         echo=False,
     )
-    osu_api_data_cache_sessionmaker = sessionmaker(osu_api_data_cache_engine)
+    oadc_SessionMaker = sessionmaker(oadc_engine)
 
 
-def get_osu_api_data_cache_engine():
+def get_oadc_engine():
     db_path = os.environ['OSU_API_DATA_CACHE_DB_PATH']
     url = f'sqlite:///{db_path}'
     return create_engine(
@@ -55,6 +55,5 @@ def get_osu_api_data_cache_engine():
     )
 
 
-def get_osu_api_data_cache_sessionmaker():
-    engine = get_osu_api_data_cache_engine()
-    return sessionmaker(engine)
+def get_oadc_SessionMaker():
+    return sessionmaker(get_oadc_engine())

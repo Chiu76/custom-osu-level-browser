@@ -1,10 +1,13 @@
+import os
+from dotenv import load_dotenv
+
 from sqlalchemy.orm import Session
 
-from src.common.db import engine, SessionMaker
+from common.db import engine, SessionMaker
 
 from orchestrator import Job
 
-import src.common.utils as utils
+import common.utils as utils
 
 from ..prechecks.tables import init_precheck__table_exists
 from ..prechecks.tables import init_precheck__state_table_populated
@@ -23,11 +26,16 @@ from ..tasks.afb_populate_collection_items import init_task__populate_collection
 from ..tasks.ag_populate_scores import init_task__populate_scores
 
 
-def run_job__stable_import():
+load_dotenv()
+
+USER_ID = os.environ['USER_ID']
+
+
+def main():
     with SessionMaker() as session:
         run_job__osu_db_file_import(session)
         run_job__collection_db_file_import(session)
-        run_job__scores_db_file_import(session)
+        run_job__scores_db_file_import(USER_ID, session)
 
 
 def run_job__osu_db_file_import(session: Session):
@@ -89,7 +97,7 @@ def run_job__collection_db_file_import(session: Session):
         job.run()
 
 
-def run_job__scores_db_file_import(session: Session):
+def run_job__scores_db_file_import(user_id: int, session: Session):
         db_file_type = utils.scores_db_file_name
         db_file_path = utils.SCORES_DB_FILE_PATH
 
@@ -112,11 +120,10 @@ def run_job__scores_db_file_import(session: Session):
                 db_file_type=db_file_type,
                 force_refresh=False,
             ),
-            init_task__populate_scores(session, force_refresh=False)
+            init_task__populate_scores(user_id=user_id, session=session, force_refresh=False)
         ]
         job.run()
 
 
 if __name__ == '__main__':
-    with SessionMaker() as session:
-        run_job__stable_import(session)
+    main()

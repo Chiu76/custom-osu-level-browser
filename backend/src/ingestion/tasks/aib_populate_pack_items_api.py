@@ -5,13 +5,13 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.beatmaps import Beatmap
-from src.common.models.collections import Pack, PackItem
+import common.utils as utils
+from common.models.beatmaps import Beatmap
+from common.models.collections import Pack, PackItem
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
-from src.common.db import get_osu_api_data_cache_engine
+from common.db import get_oadc_engine
 
 
 def get_pack_item_mapping(pack_id: int, beatmap_db_id: int, import_source_hash: str) -> dict:
@@ -47,8 +47,8 @@ def get_dict__beatmapset_id_to_beatmap_db_ids(session: Session) -> dict:
     return set_to_db_ids
 
 
-def get_osu_api_data_cache__packs():
-    engine = get_osu_api_data_cache_engine()
+def get_oadc__packs():
+    engine = get_oadc_engine()
     with engine.connect() as conn:
         ## todo: remember this is hardcoded for osu!std
         results = conn.execute(
@@ -78,7 +78,7 @@ def fn(self: Task, session: Session, force_refresh: bool = False):
         'force_refresh': None,
     }
 
-    pack_data = get_osu_api_data_cache__packs()
+    pack_data = get_oadc__packs()
     pack_data_hash = utils.md5_hash_dict(pack_data)
 
     name_to_pack_id = get_dict__name_to_pack_id(session)

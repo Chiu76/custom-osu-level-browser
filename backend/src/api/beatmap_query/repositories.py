@@ -1,13 +1,13 @@
 from sqlalchemy import Select, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.common.models.beatmaps import Beatmap, Beatmapset
+from common.models.beatmaps import Beatmap, Beatmapset
 
 from .schemas.requests import BeatmapQueryRequest, BeatmapQueryRow
 from .schemas.specs import CoreSpecs, PresentationSpecs
 
-import src.api.beatmap_query.zzz_core as zzz_core
-import src.api.beatmap_query.zzz_presentation as zzz_presentation
+import api.beatmap_query.zzz_core as zzz_core
+import api.beatmap_query.zzz_presentation as zzz_presentation
 
 
 class BeatmapQueryRepository:

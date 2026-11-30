@@ -3,11 +3,11 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.beatmaps import Beatmap
-from src.common.models.collections import Collection, CollectionItem
+import common.utils as utils
+from common.models.beatmaps import Beatmap
+from common.models.collections import Collection, CollectionItem
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
 
 def get_collection_item_mapping(collection_id: int, beatmap_db_id: int, md5_hash: str, import_source_hash: str) -> dict:

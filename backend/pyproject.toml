@@ -1,5 +1,5 @@
 [project]
-name = "backend"
+name = "custom-osu-level-browser"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
@@ -10,9 +10,20 @@ dependencies = [
     "osu-db-tools",
 ]
 
+[tool.distutils.egg_info]
+egg_base = "."
+
+[tool.uv]
+package = true
+
 [tool.uv.sources]
 ingestion-pipelines-orchestrator = { git = "https://github.com/Chiu76/ingestion-pipelines-orchestrator.git" }
 osu-db-tools = { git = "https://github.com/Chiu76/osu-db-tools.git" }
 
 [tool.fastapi]
 entrypoint = "src.common.main:app"
+
+[project.scripts]
+oadc_update = "ingestion.jobs.oadc_update:main"
+api_import = "ingestion.jobs.api_import:main"
+stable_import = "ingestion.jobs.stable_import:main"

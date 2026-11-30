@@ -5,7 +5,7 @@ import time
 from sqlalchemy import Exists, select, exists, and_
 from sqlalchemy.orm import InstrumentedAttribute
 
-from src.api.grouping_query.yyy_field_groupings import GroupingTypeEnum, get_grouping_sq
+from api.grouping_query.yyy_field_groupings import GroupingTypeEnum, get_grouping_sq
 
 
 def exists_in_grouping(grouping_type: GroupingTypeEnum, beatmap_db_id_col: InstrumentedAttribute, grouping_id: int) -> Exists:

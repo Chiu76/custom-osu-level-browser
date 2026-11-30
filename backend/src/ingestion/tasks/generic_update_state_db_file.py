@@ -7,9 +7,9 @@ from sqlalchemy.dialects.sqlite import insert
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
+import common.utils as utils
 
-from src.common.models.state import State
+from common.models.state import State
 
 
 log_messages = {

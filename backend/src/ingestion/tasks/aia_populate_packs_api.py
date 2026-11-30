@@ -3,12 +3,12 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.collections import Pack
+import common.utils as utils
+from common.models.collections import Pack
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
-from src.common.db import get_osu_api_data_cache_engine
+from common.db import get_oadc_engine
 
 
 def get_pack_mapping(pack_name: str, import_source_hash: str) -> dict:
@@ -24,8 +24,8 @@ def get_already_populated_pack_names(session: Session) -> set:
     return set(session.scalars(stmt_select_pack_names).all())
 
 
-def get_osu_api_data_cache__packs():
-    engine = get_osu_api_data_cache_engine()
+def get_oadc__packs():
+    engine = get_oadc_engine()
     with engine.connect() as conn:
         ## todo: remember this is hardcoded for osu!std
         results = conn.execute(
@@ -55,7 +55,7 @@ def fn(self: Task, session: Session, force_refresh: bool = False):
         'force_refresh': None,
     }
 
-    pack_data = get_osu_api_data_cache__packs()
+    pack_data = get_oadc__packs()
     pack_data_hash = utils.md5_hash_dict(pack_data)
 
     already_populated_pack_names = get_already_populated_pack_names(session)

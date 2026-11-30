@@ -4,7 +4,7 @@ from shutil import copyfile
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
+import common.utils as utils
 
 
 log_messages = {

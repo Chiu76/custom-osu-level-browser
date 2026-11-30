@@ -2,11 +2,11 @@ from sqlalchemy import Select, and_, or_
 
 from .schemas.specs import CoreSpecs, StarRatingSpec, AttachedScoreSpec, SourceSpec, Filter, FilterSpec
 
-from src.common.models.beatmaps import Beatmap, BeatmapStarRating
+from common.models.beatmaps import Beatmap, BeatmapStarRating
 
-import src.api.beatmap_query.yyy_filter_sort_fields as filter_sort_fields
-import src.api.score_query.zzz_score_sq as zzz_score_sq
-from src.api.score_query.yyy_mods import get_mods_value
+import api.beatmap_query.yyy_filter_sort_fields as filter_sort_fields
+import api.score_query.zzz_score_sq as zzz_score_sq
+from api.score_query.yyy_mods import get_mods_value
 
 from .yyy_common import exists_in_grouping, date_input_to_posix
 

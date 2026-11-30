@@ -2,7 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from .schemas import GroupingQueryRequest, GroupingQueryRow
 
-import src.api.grouping_query.zzz_grouping_query as zzz_grouping_query
+import api.grouping_query.zzz_grouping_query as zzz_grouping_query
 
 
 class GroupingQueryRepository:

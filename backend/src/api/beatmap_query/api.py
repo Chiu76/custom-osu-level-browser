@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from src.common.db import SessionMaker
+from common.db import SessionMaker
 from .repositories import BeatmapQueryRepository
 
 from .schemas.requests import BeatmapQueryRequest, BeatmapQueryResponse

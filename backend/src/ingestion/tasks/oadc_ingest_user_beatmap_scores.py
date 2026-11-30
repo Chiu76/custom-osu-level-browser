@@ -5,41 +5,28 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from pydantic import TypeAdapter
 
-import aiosu
 from aiosu.models import BeatmapUserPlaycount, Score
+from aiosu.v2.client import Client
 
 from orchestrator import TaskStatus, TaskAsync as Task
 
-from src.common.utils import get_beatmap_user_playcounts_dir, get_beatmap_user_scores_dir
-from src.common.models.osu_api_data_cache import BeatmapStatus, UserBeatmapScores
+from common.utils import get_beatmap_user_playcounts_dir, get_beatmap_user_scores_dir
+from common.models.oadc import BeatmapStatus, UserBeatmapScores
 
 from .zzz_common import upsert_items
 
 
-async def call_api_get_beatmap_user_playcounts(
-    user_id: int,
-    offset: int,
-    client_id: int, 
-    client_secret: str,
-) -> list[BeatmapUserPlaycount]:
-    async with aiosu.v2.Client(
-        client_id=client_id,
-        client_secret=client_secret,
-    ) as client:
-        print(f'calling osu!api: get_user_most_played: {user_id=}')
-        await asyncio.sleep(1.5)
-        return await client.get_user_most_played(
-            user_id=user_id,
-            limit=100,
-            offset=offset
-        )
+async def call_api_get_beatmap_user_playcounts(user_id: int, offset: int, client: Client) -> list[BeatmapUserPlaycount]:
+    print(f'calling osu!api: get_user_most_played: {user_id=}')
+    await asyncio.sleep(1.5)
+    return await client.get_user_most_played(
+        user_id=user_id,
+        limit=100,
+        offset=offset
+    )
 
 
-async def get_beatmap_user_playcounts(
-    user_id: int, 
-    client_id: int, 
-    client_secret: str,
-):
+async def get_beatmap_user_playcounts(user_id: int, client: Client):
     keep_calling_api = True
     offset = 0
     current_beatmap_user_playcounts = []
@@ -48,8 +35,7 @@ async def get_beatmap_user_playcounts(
         beatmap_user_playcounts = await call_api_get_beatmap_user_playcounts(
             user_id=user_id,
             offset=offset,
-            client_id=client_id,
-            client_secret=client_secret,
+            client=client,
         )
 
         if not beatmap_user_playcounts:
@@ -65,19 +51,10 @@ async def get_beatmap_user_playcounts(
     return current_beatmap_user_playcounts
 
 
-async def get_beatmap_user_playcounts_local_storage_cache(
-    user_id: int, 
-    client_id: int, 
-    client_secret: str,
-    force_refresh: bool = False,
-) -> dict:    
+async def get_beatmap_user_playcounts_local_storage_cache(user_id: int, client: Client) -> dict:    
     playcounts_file = get_beatmap_user_playcounts_dir() / f'playcounts_{user_id}.json'
     
-    beatmap_user_playcounts = await get_beatmap_user_playcounts(
-        user_id=user_id,
-        client_id=client_id,
-        client_secret=client_secret,
-    )
+    beatmap_user_playcounts = await get_beatmap_user_playcounts(user_id=user_id, client=client)
 
     playcounts_file.write_text(
         json.dumps(beatmap_user_playcounts, indent=4),
@@ -105,16 +82,14 @@ def get_stored_beatmap_user_playcounts_dict(user_id: int, session: Session):
 
 
 async def get_beatmap_ids_to_fetch_scores(
-    user_id: int,
-    session: Session,
-    client_id: int,
-    client_secret: str,
+    user_id: int, 
+    session: Session, 
+    client: Client, 
     force_refresh: bool,
-) -> dict[int, int]:    
+) -> dict[int, int]:
     beatmap_user_playcounts = await get_beatmap_user_playcounts_local_storage_cache(
         user_id=user_id,
-        client_id=client_id,
-        client_secret=client_secret,
+        client=client,
         force_refresh=force_refresh,
     )
     stored_beatmap_user_playcounts = get_stored_beatmap_user_playcounts_dict(user_id, session)
@@ -138,31 +113,21 @@ async def get_beatmap_ids_to_fetch_scores(
     return beatmap_ids_to_fetch_scores
 
 
-async def call_api_get_user_beatmap_scores(
-    user_id: int, 
-    beatmap_id: int, 
-    client_id: int, 
-    client_secret: str
-) -> list[Score]:
-    async with aiosu.v2.Client(
-        client_id=client_id,
-        client_secret=client_secret,
-    ) as client:
-        print(f'calling osu!api: get_user_beatmap_scores: {user_id=}, {beatmap_id=}')
-        await asyncio.sleep(1.5)
-        return await client.get_user_beatmap_scores(
-            user_id=user_id,
-            beatmap_id=beatmap_id,
-            legacy_only=1,
-        )
+async def call_api_get_user_beatmap_scores(user_id: int, beatmap_id: int, client: Client) -> list[Score]:
+    print(f'calling osu!api: get_user_beatmap_scores: {user_id=}, {beatmap_id=}')
+    await asyncio.sleep(1.5)
+    return await client.get_user_beatmap_scores(
+        user_id=user_id,
+        beatmap_id=beatmap_id,
+        legacy_only=1,
+    )
 
 
 async def get_user_beatmap_scores_local_storage_cache(
     user_id: int,
     beatmap_id: int,
-    client_id: int, 
-    client_secret: str, 
-    force_refresh: bool = False
+    client: Client,
+    force_refresh: bool = False,
 ) -> list[Score]:
     beatmap_scores_dir = get_beatmap_user_scores_dir(user_id)
     scores_file = beatmap_scores_dir / f'{beatmap_id}.json'
@@ -171,8 +136,7 @@ async def get_user_beatmap_scores_local_storage_cache(
         scores = await call_api_get_user_beatmap_scores(
             user_id=user_id, 
             beatmap_id=beatmap_id, 
-            client_id=client_id, 
-            client_secret=client_secret,
+            client=client,
         )
 
         scores_file.write_text(
@@ -192,7 +156,7 @@ log_messages = {
     'end_task': 'TASK_END: end_task',
 }
     
-async def fn(self: Task, user_id: int, session: Session, client_id: int, client_secret: str, force_refresh: bool = False):
+async def fn(self: Task, user_id: int, session: Session, client: Client, force_refresh: bool = False):
     self.log_info('start_task')
 
     self.vars = {
@@ -206,8 +170,7 @@ async def fn(self: Task, user_id: int, session: Session, client_id: int, client_
     beatmap_ids_to_fetch_scores = await get_beatmap_ids_to_fetch_scores(
         user_id=user_id,
         session=session, 
-        client_id=client_id, 
-        client_secret=client_secret, 
+        client=client,
         force_refresh=force_refresh, 
     )
 
@@ -221,8 +184,7 @@ async def fn(self: Task, user_id: int, session: Session, client_id: int, client_
             user_beatmap_scores = await get_user_beatmap_scores_local_storage_cache(
                 user_id=user_id,
                 beatmap_id=beatmap_id,
-                client_id=client_id, 
-                client_secret=client_secret, 
+                client=client,
                 ## todo: make it so force_refresh is not required for previously imported scores to be refreshed
                 force_refresh=True,
             )
@@ -261,14 +223,13 @@ async def fn(self: Task, user_id: int, session: Session, client_id: int, client_
     self.log_info('end_task')
 
 
-def init_task__ingest_user_beatmap_scores(user_id: int, session: Session, client_id: int, client_secret: str, force_refresh: bool = False):
+def init_task__oadc_ingest_user_beatmap_scores(user_id: int, session: Session, client: Client, force_refresh: bool = False):
     return Task(
-        'task__ingest_user_beatmap_scores',
+        'task__oadc_ingest_user_beatmap_scores',
         fn,
         log_messages,
         user_id,
         session,
-        client_id,
-        client_secret,
+        client,
         force_refresh=force_refresh,
     )

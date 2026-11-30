@@ -10,7 +10,7 @@ from osu_db_tools.parse_scores import unpack_scores as parse_scores_db
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
+import common.utils as utils
 
 
 log_messages = {

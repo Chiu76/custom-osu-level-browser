@@ -3,8 +3,8 @@ from typing import Literal
 from sqlalchemy import Select, Subquery
 from sqlalchemy.orm import InstrumentedAttribute
 
-from src.common.models.beatmaps import Beatmap, Beatmapset, BeatmapStarRating
-from src.common.models.scores import Score
+from common.models.beatmaps import Beatmap, Beatmapset, BeatmapStarRating
+from common.models.scores import Score
 
 
 FILTER_OPS = Literal['==', '!=', '<=','<', '>=', '>', '=']

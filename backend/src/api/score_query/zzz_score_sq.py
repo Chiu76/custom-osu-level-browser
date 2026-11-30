@@ -5,7 +5,7 @@ from .schemas import ScoreSqSpec
 from .yyy_top_by_fields import get_column__top_by
 from .yyy_mods import apply_mods
 
-from src.common.models.scores import Score
+from common.models.scores import Score
 
 
 def get_score_sq(score_sq_spec: ScoreSqSpec) -> Subquery:

@@ -2,7 +2,7 @@ from typing import Literal
 
 from sqlalchemy.orm import InstrumentedAttribute
 
-from src.common.models.scores import Score
+from common.models.scores import Score
 
 
 TOP_BY_FIELDS = Literal['score', 'accuracy', 'played_at']

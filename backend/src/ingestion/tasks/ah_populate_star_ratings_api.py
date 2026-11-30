@@ -3,12 +3,12 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.beatmaps import Beatmap, BeatmapStarRating
+import common.utils as utils
+from common.models.beatmaps import Beatmap, BeatmapStarRating
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
-from src.common.db import get_osu_api_data_cache_engine
+from common.db import get_oadc_engine
 
 
 def get_beatmap_star_rating_mapping(
@@ -45,8 +45,8 @@ def get_dict__beatmap_id_to_db_id(session: Session) -> dict:
     return { id: db_id for id, db_id in beatmap_id_and_db_id }
 
 
-def get_osu_api_data_cache__star_ratings():
-    engine = get_osu_api_data_cache_engine()
+def get_oadc__star_ratings():
+    engine = get_oadc_engine()
     with engine.connect() as conn:
         results = conn.execute(
             text('''
@@ -74,7 +74,7 @@ def fn(self: Task, session: Session, force_refresh: bool = False):
         'force_refresh': None,
     }
 
-    beatmap_star_ratings_data = get_osu_api_data_cache__star_ratings()
+    beatmap_star_ratings_data = get_oadc__star_ratings()
     beatmap_star_ratings_data_hash = utils.md5_hash_dict(beatmap_star_ratings_data)
 
     beatmap_id_to_db_id = get_dict__beatmap_id_to_db_id(session)

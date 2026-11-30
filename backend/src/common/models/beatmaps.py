@@ -3,7 +3,7 @@ from typing import Optional
 from sqlalchemy import Boolean, Integer, Float, String, Unicode, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
-from src.common.db import Model
+from common.db import Model
 
 
 class Beatmapset(Model):

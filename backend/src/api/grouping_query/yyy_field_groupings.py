@@ -3,10 +3,10 @@ from enum import StrEnum
 
 from sqlalchemy import Subquery, select, func, and_, case, cast, Integer
 
-from src.common.models.beatmaps import Beatmapset, Beatmap
-from src.common.models.collections import Collection, CollectionItem, Pack, PackItem
+from common.models.beatmaps import Beatmapset, Beatmap
+from common.models.collections import Collection, CollectionItem, Pack, PackItem
 
-import src.api.grouping_query.yyy_field_groupings as yyy_field_groupings
+import api.grouping_query.yyy_field_groupings as yyy_field_groupings
 
 
 GroupingType = Literal[

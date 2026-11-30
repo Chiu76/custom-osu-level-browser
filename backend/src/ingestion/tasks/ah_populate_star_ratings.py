@@ -3,10 +3,10 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.beatmaps import Beatmap, BeatmapStarRating
+import common.utils as utils
+from common.models.beatmaps import Beatmap, BeatmapStarRating
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
 
 def get_beatmap_star_rating_mapping(

@@ -5,12 +5,12 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.beatmaps import Beatmap
+import common.utils as utils
+from common.models.beatmaps import Beatmap
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
-from src.common.db import get_osu_api_data_cache_engine
+from common.db import get_oadc_engine
 
 
 def get_beatmap_mapping(beatmap_db_content: dict, import_source_hash: str) -> dict:
@@ -49,8 +49,8 @@ def get_already_populated_beatmap_ids(session: Session) -> set:
     return set(session.scalars(stmt_select_beatmap_ids).all())
 
 
-def get_osu_api_data_cache__beatmapsets():
-    engine = get_osu_api_data_cache_engine()
+def get_oadc__beatmapsets():
+    engine = get_oadc_engine()
     with engine.connect() as conn:
         results = conn.execute(
             text('''
@@ -78,7 +78,7 @@ def fn(self: Task, session: Session, force_refresh: bool = False):
         'force_refresh': None,
     }
 
-    beatmapset_data = get_osu_api_data_cache__beatmapsets()
+    beatmapset_data = get_oadc__beatmapsets()
     beatmapset_data_hash = utils.md5_hash_dict(beatmapset_data)
 
     already_populated_beatmap_ids = get_already_populated_beatmap_ids(session)

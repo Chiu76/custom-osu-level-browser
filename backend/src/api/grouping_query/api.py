@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from src.common.db import SessionMaker
+from common.db import SessionMaker
 from .repositories import GroupingQueryRepository
 
 from .schemas import GroupingQueryRequest, GroupingQueryResponse

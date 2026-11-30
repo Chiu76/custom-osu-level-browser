@@ -1,7 +1,7 @@
 from sqlalchemy import Integer, String, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
-from src.common.db import Model
+from common.db import Model
 
 
 class Collection(Model):

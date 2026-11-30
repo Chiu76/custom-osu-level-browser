@@ -5,15 +5,15 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.beatmaps import Beatmap
-from src.common.models.scores import Score
+import common.utils as utils
+from common.models.beatmaps import Beatmap
+from common.models.scores import Score
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
-from src.api.score_query.yyy_mods import get_mods_value
+from api.score_query.yyy_mods import get_mods_value
 
-from src.common.db import get_osu_api_data_cache_engine
+from common.db import get_oadc_engine
 
 
 def get_score_mapping(beatmap_db_id: int, player_id: int, score_db_content: dict, import_source_hash: str) -> dict:
@@ -44,8 +44,13 @@ def get_score_mapping(beatmap_db_id: int, player_id: int, score_db_content: dict
     }
 
 
-def get_osu_api_data_cache__user_beatmap_scores(user_id: int):
-    engine = get_osu_api_data_cache_engine()
+def get_already_populated_scores(session: Session) -> set:
+    stmt_select_beatmap_ids = select(Score.online_score_id)
+    return set(session.scalars(stmt_select_beatmap_ids).all())
+
+
+def get_oadc__user_beatmap_scores(user_id: int):
+    engine = get_oadc_engine()
     with engine.connect() as conn:
         results = conn.execute(
             text(f'''
@@ -88,16 +93,21 @@ def fn(self: Task, user_id: int, session: Session, force_refresh: bool = False):
         'force_refresh': None,
     }
 
-    user_beatmap_scores_data = get_osu_api_data_cache__user_beatmap_scores(user_id)
+    user_beatmap_scores_data = get_oadc__user_beatmap_scores(user_id)
     user_beatmap_scores_data_hash = utils.md5_hash_dict(user_beatmap_scores_data)
 
     beatmap_id_to_beatmap_db_id = get_dict__beatmap_id_to_beatmap_db_id(user_beatmap_scores_data, session)
-    
+
+    already_populated_scores = get_already_populated_scores(session)
+
+    print(f'{len(already_populated_scores)=}')
+
     score_rows = []
     for user_beatmap_scores in user_beatmap_scores_data:
         beatmap_db_id = beatmap_id_to_beatmap_db_id.get(user_beatmap_scores['beatmap_id'])
         if not beatmap_db_id: continue
         for score_content in json.loads(user_beatmap_scores['content']):
+            if int(score_content['id']) in already_populated_scores: continue
             row = get_score_mapping(
                 beatmap_db_id=beatmap_db_id,
                 player_id=user_id,
@@ -105,6 +115,8 @@ def fn(self: Task, user_id: int, session: Session, force_refresh: bool = False):
                 import_source_hash=user_beatmap_scores_data_hash,
             )
             score_rows.append(row)
+
+    print(f'{len(score_rows)=}')
 
     already_imported_count = session.scalar(
         select(func.count())

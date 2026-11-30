@@ -3,10 +3,10 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.collections import Collection
+import common.utils as utils
+from common.models.collections import Collection
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
 
 def get_collection_mapping(collection_db_content: dict, import_source_hash: str) -> dict:

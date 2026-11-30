@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.common.models.state import State
+from common.models.state import State
 
 
 load_dotenv()

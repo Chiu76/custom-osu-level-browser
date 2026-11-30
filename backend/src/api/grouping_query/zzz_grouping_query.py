@@ -1,6 +1,6 @@
 from sqlalchemy import Select, Subquery, select, func, cast, String, alias
 
-from src.api.beatmap_query.repositories import BeatmapQueryRepository
+from api.beatmap_query.repositories import BeatmapQueryRepository
 
 from .schemas import GroupingQueryRequest
 from .yyy_field_groupings import get_grouping_sq

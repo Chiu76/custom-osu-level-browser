@@ -1,7 +1,7 @@
 from sqlalchemy import Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
-from src.common.db import ModelOADC
+from common.db import ModelOADC
 
 
 class BeatmapStatus(ModelOADC):

@@ -1,7 +1,7 @@
 from sqlalchemy import Select, Subquery, select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.common.models.scores import Score
+from common.models.scores import Score
 
 from .schemas import ScoreQueryRequest, ScoreQueryRow
 

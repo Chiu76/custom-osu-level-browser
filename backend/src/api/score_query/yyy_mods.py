@@ -1,7 +1,7 @@
 from typing import Literal
 from sqlalchemy import Select, and_
 
-from src.common.models.scores import Score
+from common.models.scores import Score
 
 
 MODS_FIELDS = Literal[

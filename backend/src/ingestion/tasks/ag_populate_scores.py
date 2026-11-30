@@ -3,11 +3,11 @@ from sqlalchemy.orm import Session
 
 from orchestrator import Task, TaskStatus
 
-import src.common.utils as utils
-from src.common.models.beatmaps import Beatmap
-from src.common.models.scores import Score
+import common.utils as utils
+from common.models.beatmaps import Beatmap
+from common.models.scores import Score
 
-import src.ingestion.tasks.zzz_common as task_common
+import ingestion.tasks.zzz_common as task_common
 
 
 ## todo: create a type for possible grades and use it in compute_grade()
@@ -50,28 +50,28 @@ def compute_accuracy(score: dict) -> float:
     return round(accuracy_fractional * 100, 2)
 
 
-def get_score_mapping(beatmap_db_id: int, player_id: int, score: dict, import_source_hash: str) -> dict:
+def get_score_mapping(beatmap_db_id: int, player_id: int, score_db_content: dict, import_source_hash: str) -> dict:
     return {
         'beatmap_db_id': beatmap_db_id,
         'player_id': player_id,
-        'mode': score['mode'],
-        'mods': score['mods'],
-        'replay_score': score['replay_score'],
-        'online_score_id': score['online_score_id'],
-        'num_300s': score['num_300s'],
-        'num_100s': score['num_100s'],
-        'num_50s': score['num_50s'],
-        'num_gekis': score['num_gekis'],
-        'num_katus': score['num_katus'],
-        'num_misses': score['num_misses'],
-        'grade': compute_grade(score),
-        'accuracy': compute_accuracy(score),
-        'max_combo': score['max_combo'],
-        'perfect_combo': score['perfect_combo'],
-        'played_at': task_common.ticks_to_posix(score['timestamp']),
+        'mode': score_db_content['mode'],
+        'mods': score_db_content['mods'],
+        'replay_score': score_db_content['replay_score'],
+        'online_score_id': score_db_content['online_score_id'],
+        'num_300s': score_db_content['num_300s'],
+        'num_100s': score_db_content['num_100s'],
+        'num_50s': score_db_content['num_50s'],
+        'num_gekis': score_db_content['num_gekis'],
+        'num_katus': score_db_content['num_katus'],
+        'num_misses': score_db_content['num_misses'],
+        'grade': compute_grade(score_db_content),
+        'accuracy': compute_accuracy(score_db_content),
+        'max_combo': score_db_content['max_combo'],
+        'perfect_combo': score_db_content['perfect_combo'],
+        'played_at': task_common.ticks_to_posix(score_db_content['timestamp']),
 
-        'player_name': score['player_name'],
-        'beatmap_md5_hash': score['md5'],
+        'player_name': score_db_content['player_name'],
+        'beatmap_md5_hash': score_db_content['md5'],
         
         'import_type': 'STABLE_LOCAL_DATA',
         'import_source_hash': import_source_hash,
