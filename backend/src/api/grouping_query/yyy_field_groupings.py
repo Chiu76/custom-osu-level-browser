@@ -10,46 +10,70 @@ import api.grouping_query.yyy_field_groupings as yyy_field_groupings
 
 
 GroupingType = Literal[
+    'artist',
+    'title',
+
+    'bpm',
+
+    'approach_rate',
+    'overall_difficulty',
+    'circle_size',
+
     'collections',
     'packs',
-    'artist',
-    'overall_difficulty',
+    
     'ranked_year',
     'ranked_month',
-    'bpm',
 ]
 
 class GroupingTypeEnum(StrEnum):
+    ARTIST = 'artist',
+    TITLE = 'title',
+
+    BPM = 'bpm',
+
+    APPROACH_RATE = 'approach_rate',
+    OVERALL_DIFFICULTY = 'overall_difficulty',
+    CIRCLE_SIZE = 'circle_size',
+
     COLLECTIONS = 'collections',
     PACKS = 'packs',
-    ARTIST = 'artist',
-    OVERALL_DIFFICULTY = 'overall_difficulty',
+    
     RANKED_YEAR = 'ranked_year',
     RANKED_MONTH = 'ranked_month',
-    BPM = 'bpm',
+    
 
 
 def get_grouping_sq(grouping_type: GroupingTypeEnum):
-    if grouping_type == GroupingTypeEnum.COLLECTIONS:
+    if grouping_type == GroupingTypeEnum.ARTIST:
+        grouping_sq = yyy_field_groupings.get_artist_grouping_sq()
+
+    elif grouping_type == GroupingTypeEnum.TITLE:
+        grouping_sq = yyy_field_groupings.get_title_grouping_sq()
+
+    elif grouping_type == GroupingTypeEnum.BPM:
+        grouping_sq = yyy_field_groupings.get_bpm_grouping_sq()
+    
+    elif grouping_type == GroupingTypeEnum.APPROACH_RATE:
+        grouping_sq = yyy_field_groupings.get_approach_rate_grouping_sq()
+
+    elif grouping_type == GroupingTypeEnum.OVERALL_DIFFICULTY:
+        grouping_sq = yyy_field_groupings.get_overall_difficulty_grouping_sq()
+
+    elif grouping_type == GroupingTypeEnum.CIRCLE_SIZE:
+        grouping_sq = yyy_field_groupings.get_circle_size_grouping_sq()
+
+    elif grouping_type == GroupingTypeEnum.COLLECTIONS:
         grouping_sq = yyy_field_groupings.get_collections_grouping_sq()
     
     elif grouping_type == GroupingTypeEnum.PACKS:
         grouping_sq = yyy_field_groupings.get_packs_grouping_sq()
-
-    elif grouping_type == GroupingTypeEnum.ARTIST:
-        grouping_sq = yyy_field_groupings.get_artist_grouping_sq()
-    
-    elif grouping_type == GroupingTypeEnum.OVERALL_DIFFICULTY:
-        grouping_sq = yyy_field_groupings.get_overall_difficulty_grouping_sq()
 
     elif grouping_type == GroupingTypeEnum.RANKED_YEAR:
         grouping_sq = yyy_field_groupings.get_ranked_year_grouping_sq()
     
     elif grouping_type == GroupingTypeEnum.RANKED_MONTH:
         grouping_sq = yyy_field_groupings.get_ranked_month_grouping_sq()
-
-    elif grouping_type == GroupingTypeEnum.BPM:
-        grouping_sq = yyy_field_groupings.get_bpm_grouping_sq()
 
     return grouping_sq
 
@@ -109,32 +133,59 @@ def get_artist_grouping_sq() -> Subquery:
     return artist_grouping_sq
 
 
-def get_overall_difficulty_grouping_sq() -> Subquery:
+def get_title_grouping_sq() -> Subquery:
+    bins = func.substr(func.lower(Beatmapset.title), 1, 1)
+    
+    inner_sq = (
+        select(
+            func.row_number().over(order_by=bins).label('id'),
+            bins.label('bins'),
+        )
+        .select_from(Beatmapset)
+        .group_by(bins)
+        .subquery('inner_sq')
+    )
+    
+    title_grouping_sq = (
+        select(
+            Beatmap.id.label('beatmap_db_id'),
+            inner_sq.c.id.label('grouping_id'),
+            inner_sq.c.bins.label('bins'),
+        )
+        .select_from(Beatmap)
+        .join(Beatmapset, Beatmapset.beatmapset_id == Beatmap.beatmapset_id)
+        .join(inner_sq, inner_sq.c.bins == bins)
+    )
+    
+    return title_grouping_sq
+
+
+def get_approach_rate_grouping_sq() -> Subquery:
     ids = case(  
-        (Beatmap.overall_difficulty < 1, 0),
-        (and_(Beatmap.overall_difficulty >= 1, Beatmap.overall_difficulty < 2), 1),
-        (and_(Beatmap.overall_difficulty >= 2, Beatmap.overall_difficulty < 3), 2),
-        (and_(Beatmap.overall_difficulty >= 3, Beatmap.overall_difficulty < 4), 3),
-        (and_(Beatmap.overall_difficulty >= 4, Beatmap.overall_difficulty < 5), 4),
-        (and_(Beatmap.overall_difficulty >= 5, Beatmap.overall_difficulty < 6), 5),
-        (and_(Beatmap.overall_difficulty >= 6, Beatmap.overall_difficulty < 7), 6),
-        (and_(Beatmap.overall_difficulty >= 7, Beatmap.overall_difficulty < 8), 7),
-        (and_(Beatmap.overall_difficulty >= 8, Beatmap.overall_difficulty < 9), 8),
-        (and_(Beatmap.overall_difficulty >= 9, Beatmap.overall_difficulty < 10), 9),
+        (Beatmap.approach_rate < 1, 0),
+        (and_(Beatmap.approach_rate >= 1, Beatmap.approach_rate < 2), 1),
+        (and_(Beatmap.approach_rate >= 2, Beatmap.approach_rate < 3), 2),
+        (and_(Beatmap.approach_rate >= 3, Beatmap.approach_rate < 4), 3),
+        (and_(Beatmap.approach_rate >= 4, Beatmap.approach_rate < 5), 4),
+        (and_(Beatmap.approach_rate >= 5, Beatmap.approach_rate < 6), 5),
+        (and_(Beatmap.approach_rate >= 6, Beatmap.approach_rate < 7), 6),
+        (and_(Beatmap.approach_rate >= 7, Beatmap.approach_rate < 8), 7),
+        (and_(Beatmap.approach_rate >= 8, Beatmap.approach_rate < 9), 8),
+        (and_(Beatmap.approach_rate >= 9, Beatmap.approach_rate < 10), 9),
         else_=10,
     )
 
     bins = case(  
-        (Beatmap.overall_difficulty < 1, '0-1'),
-        (and_(Beatmap.overall_difficulty >= 1, Beatmap.overall_difficulty < 2), '1-2'),
-        (and_(Beatmap.overall_difficulty >= 2, Beatmap.overall_difficulty < 3), '2-3'),
-        (and_(Beatmap.overall_difficulty >= 3, Beatmap.overall_difficulty < 4), '3-4'),
-        (and_(Beatmap.overall_difficulty >= 4, Beatmap.overall_difficulty < 5), '4-5'),
-        (and_(Beatmap.overall_difficulty >= 5, Beatmap.overall_difficulty < 6), '5-6'),
-        (and_(Beatmap.overall_difficulty >= 6, Beatmap.overall_difficulty < 7), '6-7'),
-        (and_(Beatmap.overall_difficulty >= 7, Beatmap.overall_difficulty < 8), '7-8'),
-        (and_(Beatmap.overall_difficulty >= 8, Beatmap.overall_difficulty < 9), '8-9'),
-        (and_(Beatmap.overall_difficulty >= 9, Beatmap.overall_difficulty < 10), '9-10'),
+        (Beatmap.approach_rate < 1, '0-1'),
+        (and_(Beatmap.approach_rate >= 1, Beatmap.approach_rate < 2), '1-2'),
+        (and_(Beatmap.approach_rate >= 2, Beatmap.approach_rate < 3), '2-3'),
+        (and_(Beatmap.approach_rate >= 3, Beatmap.approach_rate < 4), '3-4'),
+        (and_(Beatmap.approach_rate >= 4, Beatmap.approach_rate < 5), '4-5'),
+        (and_(Beatmap.approach_rate >= 5, Beatmap.approach_rate < 6), '5-6'),
+        (and_(Beatmap.approach_rate >= 6, Beatmap.approach_rate < 7), '6-7'),
+        (and_(Beatmap.approach_rate >= 7, Beatmap.approach_rate < 8), '7-8'),
+        (and_(Beatmap.approach_rate >= 8, Beatmap.approach_rate < 9), '8-9'),
+        (and_(Beatmap.approach_rate >= 9, Beatmap.approach_rate < 10), '9-10'),
         else_='10+',
     )
     
@@ -148,7 +199,7 @@ def get_overall_difficulty_grouping_sq() -> Subquery:
         .subquery('inner_sq')
     )
     
-    overall_difficulty_grouping_sq = (
+    approach_rate_grouping_sq = (
         select(
             Beatmap.id.label('beatmap_db_id'),
             inner_sq.c.id.label('grouping_id'),
@@ -158,7 +209,59 @@ def get_overall_difficulty_grouping_sq() -> Subquery:
         .join(inner_sq, inner_sq.c.bins == bins)
     )
     
-    return overall_difficulty_grouping_sq
+    return approach_rate_grouping_sq
+
+
+def get_circle_size_grouping_sq() -> Subquery:
+    ids = case(  
+        (Beatmap.circle_size < 1, 0),
+        (and_(Beatmap.circle_size >= 1, Beatmap.circle_size < 2), 1),
+        (and_(Beatmap.circle_size >= 2, Beatmap.circle_size < 3), 2),
+        (and_(Beatmap.circle_size >= 3, Beatmap.circle_size < 4), 3),
+        (and_(Beatmap.circle_size >= 4, Beatmap.circle_size < 5), 4),
+        (and_(Beatmap.circle_size >= 5, Beatmap.circle_size < 6), 5),
+        (and_(Beatmap.circle_size >= 6, Beatmap.circle_size < 7), 6),
+        (and_(Beatmap.circle_size >= 7, Beatmap.circle_size < 8), 7),
+        (and_(Beatmap.circle_size >= 8, Beatmap.circle_size < 9), 8),
+        (and_(Beatmap.circle_size >= 9, Beatmap.circle_size < 10), 9),
+        else_=10,
+    )
+
+    bins = case(  
+        (Beatmap.circle_size < 1, '0-1'),
+        (and_(Beatmap.circle_size >= 1, Beatmap.circle_size < 2), '1-2'),
+        (and_(Beatmap.circle_size >= 2, Beatmap.circle_size < 3), '2-3'),
+        (and_(Beatmap.circle_size >= 3, Beatmap.circle_size < 4), '3-4'),
+        (and_(Beatmap.circle_size >= 4, Beatmap.circle_size < 5), '4-5'),
+        (and_(Beatmap.circle_size >= 5, Beatmap.circle_size < 6), '5-6'),
+        (and_(Beatmap.circle_size >= 6, Beatmap.circle_size < 7), '6-7'),
+        (and_(Beatmap.circle_size >= 7, Beatmap.circle_size < 8), '7-8'),
+        (and_(Beatmap.circle_size >= 8, Beatmap.circle_size < 9), '8-9'),
+        (and_(Beatmap.circle_size >= 9, Beatmap.circle_size < 10), '9-10'),
+        else_='10+',
+    )
+    
+    inner_sq = (
+        select(
+            ids.label('id'),
+            bins.label('bins'),
+        )
+        .select_from(Beatmap)
+        .group_by(bins)
+        .subquery('inner_sq')
+    )
+    
+    circle_size_grouping_sq = (
+        select(
+            Beatmap.id.label('beatmap_db_id'),
+            inner_sq.c.id.label('grouping_id'),
+            inner_sq.c.bins.label('bins'),
+        )
+        .select_from(Beatmap)
+        .join(inner_sq, inner_sq.c.bins == bins)
+    )
+    
+    return circle_size_grouping_sq
 
 
 def get_ranked_year_grouping_sq() -> Subquery:
