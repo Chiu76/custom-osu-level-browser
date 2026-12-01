@@ -10,16 +10,13 @@ Custom level browser for the game osu! with advanced filtering and grouping func
 
 The app can also **import beatmaps, scores, and collections from a local osu!stable install.**
 
-### 2. Sort & Filter
-To be added
+### 2. Filter and sort beatmaps by your scores set on them (example: acc>94, grade=S)
+Each beatmap has its "top score" attached in order to query against it, and users can choose criteria for which score gets attached (best accuracy, latest score, more options later).
   
 ### 3. Star ratings for aim / tapping / reading
 Can explicitly view and interact with star rating sub-values for aim, tapping/speed, reading. **Sort and filter directly by these sub-values (example: sr_tap=1.2-2.5, sr_aim>4, sr_read<1)**.
 
-### 4. Interact with scores
-**Filter and sort beatmaps by your scores set on them (example: acc>94, grade=S)**. Each beatmap has its "top score" attached in order to query against it, and users can choose criteria for which score gets attached (best accuracy, latest score, more options later).
-
-### 5. Groupings
+### 4. Groupings
 **Perform set operations between groupings** (collections, packs, bpm, ranked year, ranked month, artist first letter, title first letter, ar, od, cs).
 
 Show the **intersection between selected sources and groupings**:
@@ -35,15 +32,13 @@ Multiple selected sources and groupings are only supported per grouping type cur
 
 Requires uv and git to be installed on your system.
 
-Under directory backend/:
+**Under directory backend/:**
 1. create .env file by making a copy of .env.example and renaming it to .env
 2. add path to osu!stable instance under OSU_DIRECTORY in .env (this is only required for the osu!stable import functionality)
 3. download the latest "osu_api_db_cache.sqlite" file (https://mega.nz/file/YM1QmaKI#JUfyjPnkcmnG0eppHrWJ1cNj5e9IfvqKr2DVgVcbFgA) and add its path under OSU_API_DATA_CACHE_DB_PATH in .env
 4. add your osu! user id under USER_ID in .env
 5. add your cliend id and client secret under CLIENT_ID, CLIENT_SECRET in .env (read here on how to obtain them: https://osu.ppy.sh/docs/index.html#managing-oauth-applications)
 6. see commands below to import the data and run the application
-
-  
 
 ## Commands
 
@@ -58,13 +53,12 @@ Open a terminal from the directory backend/ to run the following commands. Make 
 3. **Import osu!stable data** (optional) :
 >uv run stable_import
 
-
 4. **Download every score the user has ever set / latest scores since the previous execution** (optional):
+Initial score import can take a few hours, subsequent imports only take a few minutes. You can use the app while scores are downloading. **Note you need to run the api_import again to add the new scores to the app**.
+
 >uv run oadc_update
 
 >uv run api_import
-
-Initial score import can take a few hours, subsequent imports only take a few minutes. You can use the app while scores are downloading. **Note you need to run the api_import again to add the new scores to the app**.
 
 5. **Run the application**:
 >uv run fastapi run
