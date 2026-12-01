@@ -1,6 +1,6 @@
 async function openapiSchemas() {
     return (
-        fetch(`http://127.0.0.1:8000/openapi.json`, {
+        fetch(`/openapi.json`, {
             method: "GET",
             headers: {
                 "Content-type": "application/json",
@@ -13,7 +13,7 @@ async function openapiSchemas() {
 
 async function beatmapQuery(request) {
     // console.log("api: beatmapQuery: request:", request);
-    const res = await fetch(`http://127.0.0.1:8000/api/beatmap_query`, {
+    const res = await fetch(`/api/beatmap_query`, {
         method: "POST",
         headers: {
             "Content-type": "application/json",
@@ -28,7 +28,7 @@ async function beatmapQuery(request) {
 
 async function groupingQuery(request) {
     // console.log("api: groupingQuery: request:", request);
-    const res = await fetch(`http://127.0.0.1:8000/api/grouping_query`, {
+    const res = await fetch(`/api/grouping_query`, {
         method: "POST",
         headers: {
             "Content-type": "application/json",
@@ -43,7 +43,7 @@ async function groupingQuery(request) {
 
 async function scoreQuery(request) {
     // console.log("api: scoreQuery: request:", request);
-    const res = await fetch(`http://127.0.0.1:8000/api/score_query`, {
+    const res = await fetch(`/api/score_query`, {
         method: "POST",
         headers: {
             "Content-type": "application/json",

@@ -9,7 +9,7 @@ from .schemas.requests import BeatmapQueryRequest, BeatmapQueryResponse
 router = APIRouter()
 
 
-@router.post('/api/beatmap_query/')
+@router.post('/api/beatmap_query')
 async def query(request: BeatmapQueryRequest) -> BeatmapQueryResponse:
     with SessionMaker() as session:
         rows = await BeatmapQueryRepository.query(request, session)
