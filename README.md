@@ -1,24 +1,26 @@
 
-## Introduction
+# Introduction
 
 Custom level browser for the game osu! with advanced filtering and grouping functionalities. This is an attempt to make it more manageable and fun to interact with the game's enormous amount of content.
 
-## Current features
+# Current features
   
-### 1. Data import: all ranked api data / local stable data
+## 1. Data import: all ranked api data / local stable data
 Imports global osu!api data of all ranked beatmaps, all beatmap packs, all user scores. This data needs to be downloaded, except for the user scores which are imported by the application (initial score import can take a few hours, subsequent imports only a few minutes).
 
 The app can also import beatmaps, scores, and collections from a local osu!stable install.
 
-### 2. Filter and sort beatmaps by your scores set on them (example: acc>94, grade=S)
+## 2. Filter and sort beatmaps by your scores set on them 
+### Example: acc>94, grade=S
 Each beatmap has its "top score" attached in order to query against it, and users can choose criteria for which score gets attached (best accuracy, latest score, more options later).
 
 Show only beatmaps with scores, or only without scores.
   
-### 3. Filter and sort beatmaps by star ratings for aim / tapping / reading (example: sr_aim>4, sr_tap=1.2-2.5, sr_read<1)
+## 3. Filter and sort beatmaps by star ratings for aim / tapping / reading 
+### Example: sr_aim>4, sr_tap=1.2-2.5, sr_read<1
 Can explicitly view and interact with star rating sub-values for aim, tapping/speed, reading.
 
-### 4. Groupings set operations
+## 4. Groupings set operations
 **Perform set operations between groupings** (collections, packs, bpm, ranked year, ranked month, artist first letter, title first letter, ar, od, cs).
 
 1. Show the **intersection between selected sources and groupings**:
@@ -29,18 +31,18 @@ Can explicitly view and interact with star rating sub-values for aim, tapping/sp
 2. **Select more than one source/grouping of a type to see their union** (example: select two different collections as active groupings, and it will show the beatmaps from either of these two collections).
 
 
-### 5. Groupings selected counts
+## 5. Groupings selected counts
 See the count of beatmaps which would be selected out of the total for a grouping by enabling the selected counts feature.
 
-### 6. Use all above features at the same time
+## 6. Use all above features at the same time
 
-Example 1: select your favorite year as Source, add a filter by: tap_sr=2.4-2.9, switch the grouping type to BPM and enable groupings selected counts: explore the levels of that year within a specific tapping difficulty range, and quickly swap out which BPM the maps you are looking for should be.
+**Example 1**: select your favorite year as Source, add a filter by: tap_sr=2.4-2.9, switch the grouping type to BPM and enable groupings selected counts: explore the levels of that year within a specific tapping difficulty range, and quickly swap out which BPM the maps you are looking for should be.
 
-Example 2: only show beatmaps with scores, add a filter for: acc<100, sort them by tapping star rating: this shows all the beatmaps that you played and don't have a SS on in order of their tapping difficulty.
+**Example 2**: only show beatmaps with scores, add a filter for: acc<100, sort them by tapping star rating: this shows all the beatmaps that you played and don't have a SS on in order of their tapping difficulty.
 
 Explore the game's contents however you wish using all of these options.
 
-## Setup
+# Setup
 
 Requires uv and git to be installed on your system.
 
@@ -52,7 +54,7 @@ Requires uv and git to be installed on your system.
 5. add your cliend id and client secret under CLIENT_ID, CLIENT_SECRET in .env (read here on how to obtain them: https://osu.ppy.sh/docs/index.html#managing-oauth-applications)
 6. see commands below to import the data and run the application
 
-## Commands
+# Commands
 
 Open a terminal from the directory backend/ to run the following commands. Make sure you read the Setup section above before running any commands.
 
@@ -77,7 +79,7 @@ Initial score import can take a few hours, subsequent imports only take a few mi
 
 Access the app in the browser at: http://localhost:8000/
 
-## Planned features
+# Planned features
 
 - generate the whole osu!api db within the app instead of downloading it separately (initial download will still be advised and the app will only pull the latest beatmaps / packs / star ratings / etc)
 - better UI
