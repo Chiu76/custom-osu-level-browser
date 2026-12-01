@@ -5,22 +5,26 @@ Custom level browser for the game osu! with advanced filtering and grouping func
 
 ## Current features
   
-### Data
+### 1. Data import
 **Imports global osu!api data of all ranked beatmaps, all beatmap packs, all user scores.** This data needs to be downloaded, except for the user scores which are imported by the application (initial score import can take a few hours, subsequent imports only a few minutes).
 
 The app can also **import beatmaps, scores, and collections from a local osu!stable install.**
-  
-### Star ratings for aim / tapping / reading
-Can explicitly view and interact with star rating sub-values for aim, tapping/speed, reading. **Can sort and filter by these sub-values (example: sr_tap=1.2-2.5, sr_aim>4, sr_read<1)**.
 
-### Interact with score data
+### 2. Sort & Filter
+To be added
+  
+### 3. Star ratings for aim / tapping / reading
+Can explicitly view and interact with star rating sub-values for aim, tapping/speed, reading. **Sort and filter directly by these sub-values (example: sr_tap=1.2-2.5, sr_aim>4, sr_read<1)**.
+
+### 4. Interact with scores
 **Filter and sort beatmaps by your scores set on them (example: acc>94, grade=S)**. Each beatmap has its "top score" attached in order to query against it, and users can choose criteria for which score gets attached (best accuracy, latest score, more options later).
 
-### Groupings
+### 5. Groupings
 **Perform set operations between groupings** (collections, packs, bpm, ranked year, ranked month, artist first letter, title first letter, ar, od, cs).
 
 Show the **intersection between selected sources and groupings**:
 >right click one or more groupings to select as "Source"
+
 >left click one or more different groupings to select as "Grouping"
 
 **Select more than one source/grouping of a type to see their union** (example: select two different collections as active groupings, and it will show the beatmaps from either of these two collections).
@@ -57,6 +61,7 @@ Open a terminal from the directory backend/ to run the following commands. Make 
 
 4. **Download every score the user has ever set / latest scores since the previous execution** (optional):
 >uv run oadc_update
+
 >uv run api_import
 
 Initial score import can take a few hours, subsequent imports only take a few minutes. You can use the app while scores are downloading. **Note you need to run the api_import again to add the new scores to the app**.
