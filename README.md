@@ -5,28 +5,40 @@ Custom level browser for the game osu! with advanced filtering and grouping func
 
 ## Current features
   
-### 1. Data import
-**Imports global osu!api data of all ranked beatmaps, all beatmap packs, all user scores.** This data needs to be downloaded, except for the user scores which are imported by the application (initial score import can take a few hours, subsequent imports only a few minutes).
+### 1. Data import: all ranked api data / local stable data
+Imports global osu!api data of all ranked beatmaps, all beatmap packs, all user scores. This data needs to be downloaded, except for the user scores which are imported by the application (initial score import can take a few hours, subsequent imports only a few minutes).
 
-The app can also **import beatmaps, scores, and collections from a local osu!stable install.**
+The app can also import beatmaps, scores, and collections from a local osu!stable install.
 
 ### 2. Filter and sort beatmaps by your scores set on them (example: acc>94, grade=S)
 Each beatmap has its "top score" attached in order to query against it, and users can choose criteria for which score gets attached (best accuracy, latest score, more options later).
-  
-### 3. Star ratings for aim / tapping / reading
-Can explicitly view and interact with star rating sub-values for aim, tapping/speed, reading. **Sort and filter directly by these sub-values (example: sr_tap=1.2-2.5, sr_aim>4, sr_read<1)**.
 
-### 4. Groupings
+Show only beatmaps with scores, or only without scores.
+  
+### 3. Filter and sort beatmaps by star ratings for aim / tapping / reading (example: sr_aim>4, sr_tap=1.2-2.5, sr_read<1)
+Can explicitly view and interact with star rating sub-values for aim, tapping/speed, reading.
+
+### 4. Groupings set operations
 **Perform set operations between groupings** (collections, packs, bpm, ranked year, ranked month, artist first letter, title first letter, ar, od, cs).
 
-Show the **intersection between selected sources and groupings**:
+1. Show the **intersection between selected sources and groupings**:
 >right click one or more groupings to select as "Source"
 
 >left click one or more different groupings to select as "Grouping"
 
-**Select more than one source/grouping of a type to see their union** (example: select two different collections as active groupings, and it will show the beatmaps from either of these two collections).
+2. **Select more than one source/grouping of a type to see their union** (example: select two different collections as active groupings, and it will show the beatmaps from either of these two collections).
 
-Multiple selected sources and groupings are only supported per grouping type currently. 
+
+### 5. Groupings selected counts
+See the count of beatmaps which would be selected out of the total for a grouping by enabling the selected counts feature.
+
+### 6. Use all above features at the same time
+
+Example 1: select your favorite year as Source, add a filter by: tap_sr=2.4-2.9, switch the grouping type to BPM and enable groupings selected counts: explore the levels of that year within a specific tapping difficulty range, and quickly swap out which BPM the maps you are looking for should be.
+
+Example 2: only show beatmaps with scores, add a filter for: acc<100, sort them by tapping star rating: this shows all the beatmaps that you played and don't have a SS on in order of their tapping difficulty.
+
+Explore the game's contents however you wish using all of these options.
 
 ## Setup
 
