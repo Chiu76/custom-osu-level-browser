@@ -33,7 +33,7 @@ async def run_job__oadc_update(user_id: int, client_id: int, client_secret: str,
         await job.run()
 
 
-async def main():
+def main():
     with oadc_SessionMaker() as session:
         asyncio.run(run_job__oadc_update(USER_ID, CLIENT_ID, CLIENT_SECRET, session))
 

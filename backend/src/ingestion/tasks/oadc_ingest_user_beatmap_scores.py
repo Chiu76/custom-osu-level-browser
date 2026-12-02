@@ -87,11 +87,8 @@ async def get_beatmap_ids_to_fetch_scores(
     client: Client, 
     force_refresh: bool,
 ) -> dict[int, int]:
-    beatmap_user_playcounts = await get_beatmap_user_playcounts_local_storage_cache(
-        user_id=user_id,
-        client=client,
-        force_refresh=force_refresh,
-    )
+    beatmap_user_playcounts = await get_beatmap_user_playcounts_local_storage_cache(user_id=user_id, client=client)
+    
     stored_beatmap_user_playcounts = get_stored_beatmap_user_playcounts_dict(user_id, session)
     beatmaps_status_dict = get_beatmaps_status_dict(session)
     
