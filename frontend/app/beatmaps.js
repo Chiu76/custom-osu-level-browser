@@ -11,13 +11,15 @@ import {
     modsExactFilter, modsIncludeFilter, modsExcludeFilter,
     disableBeatmapSets,
     starRatingMods,
+    limit,
 } from "./settings.js";
 
 function buildRequest(
     search_spec, filter_spec, sort_spec, 
     source_specs, grouping_specs,
     top_by, show_beatmaps, mods_exact, mods_include, mods_exclude,
-    star_rating_mods, 
+    star_rating_mods,
+    limit, 
 ) {
     return {
         core_specs: {
@@ -39,7 +41,8 @@ function buildRequest(
             search_spec: search_spec,
             grouping_specs: grouping_specs,
             sort_spec: sort_spec,
-        }
+        },
+        limit: limit,
     };
 }
 
@@ -58,12 +61,14 @@ createEffect(() => {
     const mods_include = modsIncludeFilter();
     const mods_exclude = modsExcludeFilter();
     const star_rating_mods = starRatingMods();
+    const limit_ = limit();
+    const offset_ = limit();
 
     const newRequest = buildRequest(
         search_spec, filter_spec, sort_spec, 
         source_specs, grouping_specs, 
         top_by, show_beatmaps, mods_exact, mods_include, mods_exclude,
-        star_rating_mods,
+        star_rating_mods, limit_,
     );
     
     if (JSON.stringify(prevRequest) !== JSON.stringify(newRequest)) {
@@ -111,7 +116,7 @@ createEffect(() => {
     }
     if (!virtualizedList) {
         virtualizedList = new VirtualizedList(beatmapContainer, {
-            height: 672, rowHeight: 96, rowCount: rows.length,
+            height: 672 + 96, rowHeight: 96, rowCount: rows.length,
             renderRow: (index) => beatmapContentHandler.displayRowToElement(displayRows(), index),
         });
     }

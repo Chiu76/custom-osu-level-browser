@@ -7,6 +7,8 @@ from .specs import CoreSpecs, PresentationSpecs
 class BeatmapQueryRequest(BaseModel):
     core_specs: CoreSpecs
     presentation_specs: PresentationSpecs
+    limit: int = 2500
+    offset: int = 0
 
 
 class BeatmapQueryRow(BaseModel):
@@ -48,4 +50,8 @@ class BeatmapQueryRow(BaseModel):
 
 class BeatmapQueryResponse(BaseModel):
     rows: list[BeatmapQueryRow]
+    count: int
+
+
+class BeatmapQueryCountResponse(BaseModel):
     count: int

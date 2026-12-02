@@ -118,18 +118,6 @@
       gap: 0.3em;
     }
   }
-  @scope (#beatmap-search-filter-and-sketchpad) {
-    :scope {
-      display: flex;
-      justify-content: space-between;
-    }
-    #beatmap-search-filter input {
-      width: 35ch;
-    }
-    #sketchpad input {
-      width: 35ch;
-    }
-  }
   @scope (#attached-score-settings) {
     :scope {
       display: flex;
@@ -139,6 +127,17 @@
     #attached-score-mod-filter input {
       width: 16ch;
     }
+  }
+  #beatmap-search-filter input {
+    width: 35ch;
+  }
+  #sketchpad input {
+    width: 35ch;
+  }
+  #limit-shown-beatmaps input {
+    field-sizing: content;
+    min-width: 1ch;
+    max-width: 12ch;
   }
 }
 @layer modules {
@@ -375,6 +374,10 @@
     background-color: whitesmoke;
     padding: 2.5px;
     border-radius: 5%;
+  }
+  .settings-same-line {
+    display: flex;
+    justify-content: space-between;
   }
 }
 

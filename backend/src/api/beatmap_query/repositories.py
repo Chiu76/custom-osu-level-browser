@@ -1,4 +1,4 @@
-from sqlalchemy import Select, select
+from sqlalchemy import Select, select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from common.models.beatmaps import Beatmap, Beatmapset
@@ -15,12 +15,23 @@ class BeatmapQueryRepository:
     async def query(cls, request: BeatmapQueryRequest, session: AsyncSession) -> list[BeatmapQueryRow]:
         beatmap_query_stmt = cls.get_beatmap_query_stmt(request.core_specs, request.presentation_specs)
 
-        beatmap_query_stmt = beatmap_query_stmt.limit(2500)
+        beatmap_query_stmt = beatmap_query_stmt.limit(request.limit)
+        beatmap_query_stmt = beatmap_query_stmt.offset(request.offset)
+        
         # print(beatmap_query_stmt)
 
         results = session.execute(beatmap_query_stmt).mappings().all()
 
         return [BeatmapQueryRow.model_validate(dict(result)) for result in results]
+
+    
+    @classmethod
+    async def count(cls, request: BeatmapQueryRequest, session: AsyncSession) -> list[BeatmapQueryRow]:
+        beatmap_query_stmt = cls.get_beatmap_query_stmt(request.core_specs, request.presentation_specs)
+
+        count = session.scalar(select(func.count()).select_from(beatmap_query_stmt.subquery()))
+
+        return count
 
 
     @classmethod

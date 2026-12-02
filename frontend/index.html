@@ -51,7 +51,7 @@
                         <span class="dir"></span>
                     </span>
                 </div>
-                <div id="beatmap-search-filter-and-sketchpad">
+                <div class="settings-same-line">
                     <span id="beatmap-search-filter">
                         <span>Search/Filter: </span>
                         <input
@@ -72,23 +72,27 @@
                 <div id="show-beatmaps">
                     <span> Show beatmaps: </span>
                 </div>
-                <div id="star-rating-settings">
+                <div class="settings-same-line">
                     <span id="star-rating-mods">
                         <span>Show star ratings for: </span>
                         <select></select>
                     </span>
+                    <span id="limit-shown-beatmaps">
+                        <span>Limit shown beatmaps: </span>
+                        <input type="number" min="0" max="1000000" dir="rtl">
+                    </span>
                 </div>
-
+                
             </div>
             <div class="grouping-settings">
                 <div>
                     <div>
-                        <span>Selected source: </span>
+                        <span>Selected source(s): </span>
                         <span id="active-sources">(none)</span>
                         <button type="button" onload="" onclick="clearActiveSource()">clear</button>
                     </div>
                     <div>
-                        <span>Selected grouping: </span>
+                        <span>Selected grouping(s): </span>
                         <span id="active-groupings">(none)</span>
                         <button type="button" onclick="clearActiveGrouping()">clear</button>
                     </div>

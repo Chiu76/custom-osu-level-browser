@@ -14,7 +14,7 @@ import { StarRatingModsHandler } from "../components/StarRatingModsHandler.js";
 const [beatmapSearch, setBeatmapSearch, beatmapFilter, setBeatmapFilter] = BeatmapSearchFilterHandler().init();
 const [beatmapSort, setBeatmapSort] = BeatmapSortHandler().init();
 
-const [groupingSearch, setGroupingSearch] = SearchHandler("grouping-search").init();
+const [groupingSearch, setGroupingSearch] = SearchHandler("grouping-search").init("");
 
 const [sourceSpecs, setSourceSpecs] = createSignal([{ type: "none" }]);
 const [groupingSpecs, setGroupingSpecs] = createSignal([{ type: "none" }]);
@@ -38,6 +38,8 @@ const [disableBeatmapSets, setDisableBeatmapSets] = CheckboxHandler("disable-bea
 const [starRatingMods, setStarRatingMods] = StarRatingModsHandler().init();
 
 const [showSelectedCounts, setShowSelectedCounts] = CheckboxHandler("show-selected-counts").init();
+
+const [limit, setLimit] = SearchHandler('limit-shown-beatmaps').init(2500, 0);
 
 export { 
     beatmapSearch, setBeatmapSearch,
@@ -64,5 +66,7 @@ export {
 
     disableBeatmapSets, setDisableBeatmapSets,
     starRatingMods, setStarRatingMods,
-    showSelectedCounts, setShowSelectedCounts
+    showSelectedCounts, setShowSelectedCounts,
+
+    limit, setLimit,
 };

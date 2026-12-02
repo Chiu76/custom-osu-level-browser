@@ -23,6 +23,10 @@
     padding: 2.5px;
     border-radius: 5%;
   }
+  .settings-same-line {
+    display: flex;
+    justify-content: space-between;
+  }
 }
 
 /*# sourceMappingURL=utils.css.map */

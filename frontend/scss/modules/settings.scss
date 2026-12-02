@@ -46,19 +46,6 @@
         }
     }
 
-    @scope (#beatmap-search-filter-and-sketchpad) {
-        :scope {
-            display: flex;
-            justify-content: space-between;
-        }
-        #beatmap-search-filter input {
-            width: 35ch;
-        }
-        #sketchpad input {
-            width: 35ch;
-        }
-    }
-
     @scope (#attached-score-settings) {
         :scope {
             display: flex;
@@ -69,5 +56,19 @@
         #attached-score-mod-filter input {
             width: 16ch;
         }
+    }
+
+    #beatmap-search-filter input {
+        width: 35ch;
+    }
+
+    #sketchpad input {
+        width: 35ch;
+    }
+
+    #limit-shown-beatmaps input {
+        field-sizing: content;
+        min-width: 1ch;
+        max-width: 12ch;
     }
 }
