@@ -20,7 +20,7 @@ class BeatmapQueryRepository:
         
         # print(beatmap_query_stmt)
 
-        results = session.execute(beatmap_query_stmt).mappings().all()
+        results = (await session.execute(beatmap_query_stmt)).mappings().all()
 
         return [BeatmapQueryRow.model_validate(dict(result)) for result in results]
 
@@ -29,7 +29,7 @@ class BeatmapQueryRepository:
     async def count(cls, request: BeatmapQueryRequest, session: AsyncSession) -> list[BeatmapQueryRow]:
         beatmap_query_stmt = cls.get_beatmap_query_stmt(request.core_specs, request.presentation_specs)
 
-        count = session.scalar(select(func.count()).select_from(beatmap_query_stmt.subquery()))
+        count = await session.scalar(select(func.count()).select_from(beatmap_query_stmt.subquery()))
 
         return count
 
@@ -78,7 +78,6 @@ class BeatmapQueryRepository:
                 Beatmapset.owner,
                 Beatmapset.song_source,
                 Beatmapset.song_tags,
-                Beatmapset.owner,
 
                 Beatmapset.owner_id,
                 Beatmapset.play_count,

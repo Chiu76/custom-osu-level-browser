@@ -24,25 +24,48 @@ function starRating(beatmap) {
     return starRatingString;
 }
 
+function beatmapsetId(beatmap) {
+    if (beatmap.beatmapset_id) return `Beatmap Set ID: ${beatmap.beatmapset_id}`
+    else return ""
+}
+
+function beatmapId(beatmap) {
+    if (beatmap.beatmap_id) return `Beatmap ID: ${beatmap.beatmap_id}`
+    else return ""
+}
+
+function creatorId(beatmap) {
+    if (beatmap.creator_id) return `Creator ID: ${beatmap.creator_id}`
+    else return ""
+}
+
+function ownerId(beatmap) {
+    if (beatmap.owner_id) return `Owner ID: ${beatmap.owner_id}`
+    else return ""
+}
+
 function RowBeatmap(beatmap) {
     const li = createElementClassContent("li", "row beatmap");
-    li.id = beatmap.beatmap_id;
+
+    li.id = JSON.stringify({ 
+        beatmap_id: beatmap.beatmap_id, 
+        beatmapset_id: beatmap.beatmapset_id, 
+        beatmap_db_id: beatmap.beatmap_db_id,
+    });
     
     li.appendChild(getGradeElement(beatmap.grade ?? ""));
     li.appendChild(createElementClassContent("div", "accuracy", accuracy(beatmap)));
-    li.appendChild(createElementClassContent("div", "title", beatmap.title));
-    li.appendChild(createElementClassContent("div", "artist", beatmap.artist));
+    li.appendChild(createElementClassContent("div", "title", beatmap.title || "(empty title)"));
+    li.appendChild(createElementClassContent("div", "artist", beatmap.artist || "(empty artist)"));
     li.appendChild(createElementClassContent("div", "difficulty-name", `[${beatmap.difficulty_name}]`));
     li.appendChild(createElementClassContent("div", "star-rating", starRating(beatmap)));
     li.appendChild(createElementClassContent("div", "bpm", `${beatmap.bpm} BPM`));
-    li.appendChild(createElementClassContent("div", "beatmap-id", beatmap.beatmap_id));
-    li.appendChild(createElementClassContent("div", "mapper-id", beatmap.mapper_id ?? ""));
-    li.appendChild(createElementClassContent("div", "mapper", beatmap.mapper ?? ""));
+    li.appendChild(createElementClassContent("div", "beatmap-set-id", beatmapsetId(beatmap)));
+    li.appendChild(createElementClassContent("div", "beatmap-id", beatmapId(beatmap)));
+    li.appendChild(createElementClassContent("div", "owner-id", ownerId(beatmap)));
+    li.appendChild(createElementClassContent("div", "creator-id", creatorId(beatmap)));
 
-    li.appendChild(createElementClassContent("div", "beatmap-db-id", beatmap.beatmap_db_id, true));
-    li.appendChild(createElementClassContent("div", "beatmap-set-id", beatmap.beatmapset_id, true));
-
-    if (beatmap.beatmapset_id == selectedBeatmapSetId() && !disableBeatmapSets()) {
+    if (beatmap.beatmapset_id == selectedBeatmapSetId()) {
         li.classList.add("highlighted");        
     }
 

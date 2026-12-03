@@ -26,8 +26,9 @@ function buildRequest(top_by, mods_exact, mods_include, mods_exclude, beatmap_db
 
 function getBeatmapDbId(beatmapId) {
     if (!beatmapId) return;
-    const beatmapRow = document.getElementById(beatmapId)
-    return beatmapRow.getElementsByClassName("beatmap-db-id")[0].innerText;
+    const beatmapRows = document.getElementsByClassName("row beatmap");
+    const beatmapRow = Array.from(beatmapRows).find((row) => JSON.parse(row.id).beatmap_id === beatmapId);
+    return JSON.parse(beatmapRow.id).beatmap_db_id;
 }
 
 const [request, setRequest] = createSignal();

@@ -10,6 +10,7 @@ export function CheckboxHandler(parentId) {
         checkboxInput.addEventListener("change", (event) => setCheckbox(event.target.checked));
 
         setCheckbox(initialValue);
+        checkboxInput.checked = initialValue;
 
         return [checkbox, setCheckbox];
     }

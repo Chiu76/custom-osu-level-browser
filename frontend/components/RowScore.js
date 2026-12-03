@@ -8,7 +8,7 @@ function RowScore(score) {
     const li = createElementClassContent("li", "row score");
     
     li.appendChild(getGradeElement(score.grade));
-    li.appendChild(createElementClassContent("div", "player-name", score.player_name));
+    li.appendChild(createElementClassContent("div", "player-name", score.player_name ?? score.player_id));
     li.appendChild(createElementClassContent("div", "replay-score", `Score: ${numberWithCommas(score.replay_score)}`));
     li.appendChild(getModsElement(score.mods));
     li.appendChild(createElementClassContent("div", "pp", `${Math.round(score.pp) ?? ""} PP`));

@@ -33,7 +33,7 @@ const [showBeatmaps, setShowBeatmaps] = ShowBeatmapsHandler().init();
 
 const [modsExactFilter, modsIncludeFilter, modsExcludeFilter] = ModFilterHandler().init();
 
-const [disableBeatmapSets, setDisableBeatmapSets] = CheckboxHandler("disable-beatmap-sets").init();
+const [disableBeatmapSets, setDisableBeatmapSets] = CheckboxHandler("disable-beatmap-sets").init(true);
 
 const [starRatingMods, setStarRatingMods] = StarRatingModsHandler().init();
 

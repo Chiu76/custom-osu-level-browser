@@ -30,12 +30,18 @@ class BeatmapQueryRow(BaseModel):
     drain_time: int
     total_time: int
 
+    creator_id: int | None
+
     
     artist: str
     title: str
     owner: str
     song_source: str
     song_tags: str
+
+    owner_id: int | None
+    ranked_date: int | None
+    ranked_year: int | None
 
     
     grade: str | None

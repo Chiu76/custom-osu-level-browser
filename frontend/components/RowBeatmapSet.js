@@ -7,6 +7,10 @@ function RowBeatmapSet(beatmaps) {
     
     const li = createElementClassContent("li", "row beatmap-set");
     
+    li.id = JSON.stringify({
+        beatmapset_id: beatmapSet.beatmapset_id,
+    });
+    
     li.appendChild(createElementClassContent("div", "set-marker", "Set"));
     li.appendChild(createElementClassContent("div", "title", beatmapSet.title));
     li.appendChild(createElementClassContent("div", "artist", beatmapSet.artist));

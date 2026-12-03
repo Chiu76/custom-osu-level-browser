@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 
 from sqlalchemy import create_engine, MetaData
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
 load_dotenv()
 
@@ -23,6 +24,12 @@ engine = create_engine(
 
 SessionMaker = sessionmaker(engine)
 
+async_engine = create_async_engine(
+    url="sqlite+aiosqlite:///db.sqlite",
+    echo=False,
+)
+
+AsyncSessionMaker = async_sessionmaker(async_engine)
 
 
 class ModelOADC(DeclarativeBase):

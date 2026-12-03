@@ -43,17 +43,26 @@
       grid-column: 4/5;
       grid-row: 5/6;
     }
-    .beatmap-id {
+    .beatmap-set-id {
+      font-size: 0.7em;
       grid-column: 6/7;
       grid-row: 2/3;
       justify-self: right;
     }
-    .mapper-id {
+    .beatmap-id {
+      font-size: 0.7em;
+      grid-column: 6/7;
+      grid-row: 3/4;
+      justify-self: right;
+    }
+    .owner-id {
+      font-size: 0.7em;
       grid-column: 6/7;
       grid-row: 4/5;
       justify-self: right;
     }
-    .mapper {
+    .creator-id {
+      font-size: 0.7em;
       grid-column: 6/7;
       grid-row: 5/6;
       justify-self: right;

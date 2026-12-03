@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from common.db import SessionMaker
+from common.db import AsyncSessionMaker
 from .repositories import GroupingQueryRepository
 
 from .schemas import GroupingQueryRequest, GroupingQueryResponse
@@ -11,7 +11,7 @@ router = APIRouter()
 
 @router.post('/api/grouping_query')
 async def query(request: GroupingQueryRequest) -> GroupingQueryResponse:
-    with SessionMaker() as session:
+    async with AsyncSessionMaker() as session:
         rows = await GroupingQueryRepository.query(request, session)
 
     return GroupingQueryResponse(

@@ -13,7 +13,7 @@ class ScoreQueryRepository:
     async def query(cls, request: ScoreQueryRequest, session: AsyncSession) -> list[ScoreQueryRow]:
         score_query_stmt = cls.get_score_query_stmt(request)
         
-        results = session.execute(score_query_stmt).mappings().all()
+        results = (await session.execute(score_query_stmt)).mappings().all()
         
         return [ScoreQueryRow.model_validate(result) for result in results]
 

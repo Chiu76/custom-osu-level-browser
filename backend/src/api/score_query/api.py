@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from common.db import SessionMaker
+from common.db import AsyncSessionMaker
 from .repositories import ScoreQueryRepository
 
 from .schemas import ScoreQueryRequest, ScoreQueryResponse
@@ -11,7 +11,7 @@ router = APIRouter()
 
 @router.post('/api/score_query')
 async def query(request: ScoreQueryRequest) -> ScoreQueryResponse:
-    with SessionMaker() as session:
+    async with AsyncSessionMaker() as session:
         rows = await ScoreQueryRepository.query(request, session)
 
     return ScoreQueryResponse(
