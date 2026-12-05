@@ -1,6 +1,6 @@
 import { createSignal } from "../reactive.js";
 
-export function SearchHandler(parentId) {
+export function SearchHandler(parentId, type="") {
     const [search, setSearch] = createSignal();
 
     const searchParent = document.getElementById(parentId);
@@ -14,11 +14,16 @@ export function SearchHandler(parentId) {
         searchInput.addEventListener("input", (event) => {
             clearTimeout(timeout);
             timeout = setTimeout(() => {
-                let value = parseInt(event.target.value);
-                if (Number.isNaN(value) || value === "") {
+                let value;
+                
+                if (type === "int") value = parseInt(event.target.value);
+                else value = event.target.value;
+
+                if (value === "" || Number.isNaN(value)) {
                     value = initialValue;
                     searchInput.value = initialValue;
                 }
+
                 setSearch(value);
             }, 250);
         });

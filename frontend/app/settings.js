@@ -39,7 +39,7 @@ const [starRatingMods, setStarRatingMods] = StarRatingModsHandler().init();
 
 const [showSelectedCounts, setShowSelectedCounts] = CheckboxHandler("show-selected-counts").init();
 
-const [limit, setLimit] = SearchHandler('limit-shown-beatmaps').init(2500, 0);
+const [limit, setLimit] = SearchHandler('limit-shown-beatmaps', 'int').init(2500, 0);
 
 export { 
     beatmapSearch, setBeatmapSearch,

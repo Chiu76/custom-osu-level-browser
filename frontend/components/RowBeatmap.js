@@ -55,8 +55,8 @@ function RowBeatmap(beatmap) {
     
     li.appendChild(getGradeElement(beatmap.grade ?? ""));
     li.appendChild(createElementClassContent("div", "accuracy", accuracy(beatmap)));
-    li.appendChild(createElementClassContent("div", "title", beatmap.title || "(empty title)"));
-    li.appendChild(createElementClassContent("div", "artist", beatmap.artist || "(empty artist)"));
+    li.appendChild(createElementClassContent("div", "title", beatmap.title || "()"));
+    li.appendChild(createElementClassContent("div", "artist", beatmap.artist || "()"));
     li.appendChild(createElementClassContent("div", "difficulty-name", `[${beatmap.difficulty_name}]`));
     li.appendChild(createElementClassContent("div", "star-rating", starRating(beatmap)));
     li.appendChild(createElementClassContent("div", "bpm", `${beatmap.bpm} BPM`));
