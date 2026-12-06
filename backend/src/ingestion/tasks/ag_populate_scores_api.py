@@ -107,7 +107,7 @@ def fn(self: Task, user_id: int, session: Session, force_refresh: bool = False):
         beatmap_db_id = beatmap_id_to_beatmap_db_id.get(user_beatmap_scores['beatmap_id'])
         if not beatmap_db_id: continue
         for score_content in json.loads(user_beatmap_scores['content']):
-            if int(score_content['id']) in already_populated_scores: continue
+            if not force_refresh and int(score_content['id']) in already_populated_scores: continue
             row = get_score_mapping(
                 beatmap_db_id=beatmap_db_id,
                 player_id=user_id,

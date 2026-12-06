@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, get_args
 from sqlalchemy import Select, and_
 
 from common.models.scores import Score
@@ -158,9 +158,9 @@ def get_mods_value(mods: list[MODS_FIELDS | MODS_FIELDS_ALTERNATIVES] | str) -> 
     elif type(mods) == str:
         ## todo: find out why sometimes the API returns the mods as a string of mods
         mods_list = []
-        for found_mod in MODS_FIELDS_ALTERNATIVES:
-            if str(found_mod) in mods.lower():
-                mods_list.append(str(found_mod))
+        for found_mod in get_args(MODS_FIELDS_ALTERNATIVES):
+            if found_mod in mods.lower():
+                mods_list.append(found_mod)
         return get_mods_value(mods_list)
 
 

@@ -65,7 +65,7 @@ def fn(self: Task, session: Session, force_refresh: bool = False):
     pack_rows = []
     for pack in pack_data:
         pack_name = pack['tag']
-        if pack_name in already_populated_pack_names: continue
+        if not force_refresh and pack_name in already_populated_pack_names: continue
         row = get_pack_mapping(
             pack_name=pack_name, 
             import_source_hash=pack_data_hash,

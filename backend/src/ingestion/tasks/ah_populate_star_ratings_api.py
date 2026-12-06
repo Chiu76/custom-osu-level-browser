@@ -86,7 +86,7 @@ def fn(self: Task, session: Session, force_refresh: bool = False):
     for beatmap in beatmap_star_ratings_data:
         beatmap_db_id = beatmap_id_to_db_id.get(beatmap['beatmap_id'])
         if not beatmap_db_id: continue
-        if beatmap_db_id in already_populated_beatmap_db_ids: continue
+        if not force_refresh and beatmap_db_id in already_populated_beatmap_db_ids: continue
         row = get_beatmap_star_rating_mapping(
             beatmap_db_id,
             beatmap['ruleset_id'],

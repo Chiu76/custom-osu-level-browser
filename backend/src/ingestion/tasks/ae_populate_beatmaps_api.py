@@ -89,7 +89,7 @@ def fn(self: Task, session: Session, force_refresh: bool = False):
     for beatmapset in beatmapset_data:
         for beatmap_content in json.loads(beatmapset['content'])['beatmaps']:
             beatmap_id = int(beatmap_content['id'])
-            if beatmap_id in already_populated_beatmap_ids: continue
+            if not force_refresh and beatmap_id in already_populated_beatmap_ids: continue
             ## todo: hardcoded osu!std only section
             if beatmap_content['mode'] != 0: continue
             row = get_beatmap_mapping(

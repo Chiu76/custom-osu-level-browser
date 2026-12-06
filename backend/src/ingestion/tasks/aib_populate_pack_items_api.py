@@ -95,7 +95,7 @@ def fn(self: Task, session: Session, force_refresh: bool = False):
             beatmap_db_ids = beatmapset_id_to_beatmap_db_ids.get(beatmapset_id)
             if not beatmap_db_ids: continue
             for beatmap_db_id in beatmap_db_ids:
-                if (pack_id, beatmap_db_id) in already_populated_pack_items: continue
+                if not force_refresh and (pack_id, beatmap_db_id) in already_populated_pack_items: continue
                 row = get_pack_item_mapping(
                     pack_id=pack_id, 
                     beatmap_db_id=beatmap_db_id, 
