@@ -12,6 +12,7 @@ import {
 
 import * as beatmapQuery from "./beatmaps.js"
 
+
 function buildRequest(beatmap_query_request, grouping_type, q, show_selected_counts) {
     return {
         beatmap_query_request: beatmap_query_request,

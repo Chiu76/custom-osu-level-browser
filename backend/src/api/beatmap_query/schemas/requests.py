@@ -42,6 +42,7 @@ class BeatmapQueryRow(BaseModel):
     owner_id: int | None
     ranked_date: int | None
     ranked_year: int | None
+    ranked_month: int | None
 
     
     grade: str | None

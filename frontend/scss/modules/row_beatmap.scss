@@ -3,70 +3,64 @@
         :scope {
             position: relative;
             display: grid;
-            grid-template-columns: 0.5fr 1fr 1fr 2fr 1fr 2fr 0.5fr;
-            grid-template-rows: repeat(6, 1fr);
+            grid-template-columns: 0.5fr 1fr 1fr 1fr 1fr 1fr 1.5fr 1fr 1em;
+            grid-template-rows: repeat(5, 1fr) 0.4fr;
+            grid-template-areas:
+                ". grade . . . . . . ."
+                ". grade title title title . beatmap-set-id beatmap-set-id ."
+                ". grade artist artist artist . creator-owner-id creator-owner-id ."
+                ". grade difficulty-name difficulty-name . . . . ."
+                ". accuracy bpm star-rating sub-star-ratings sub-star-ratings sub-star-ratings ranked-year-month ."
+                ". . . . . . . . .";
         }
         
         .grade {
+            grid-area: grade;
             position: absolute;
             top: 25px;
             left: 10px;
             font-size: 1.6rem;
-            grid-column: 2 / 3;
-            grid-row: 1 / 5;
         }
         .accuracy {
-            grid-column: 2 / 3;
-            grid-row: 5 / 6;
+            grid-area: accuracy;
         }
         .title {
-            grid-column: 3 / 6;
-            grid-row: 2 / 3;
-            pointer-events: none;
+            grid-area: title;
+            overflow-inline: hidden;
         }
         .artist {
-            grid-column: 3 / 6;
-            grid-row: 3 / 4;
-            pointer-events: none;
+            grid-area: artist;
+            overflow-inline: hidden;
         }
         .difficulty-name {
-            grid-column: 3 / 6;
-            grid-row: 4 / 5;
-            pointer-events: none;
+            grid-area: difficulty-name;
+            overflow-inline: hidden;
         }
         .bpm {
-            padding-top: 0.2em;
-            grid-column: 3 / 4;
-            grid-row: 5 / 6;
+            grid-area: bpm;
         }
         .star-rating {
-            padding-top: 0.2em;
-            grid-column: 4 / 5;
-            grid-row: 5 / 6;
+            grid-area: star-rating;
+        }
+        .sub-star-ratings {
+            grid-area: sub-star-ratings;
+            font-size: 0.9em;
+        }
+        .ranked-year-month {
+            justify-self: right;
+            grid-area: ranked-year-month;
         }
         .beatmap-set-id {
-            font-size: 0.7em;
-            grid-column: 6 / 7;
-            grid-row: 2 / 3;
+            grid-area: beatmap-set-id;
+            font-size: 0.65em;
             justify-self: right;
+            overflow-inline: hidden;
         }
-        .beatmap-id {
-            font-size: 0.7em;
-            grid-column: 6 / 7;
-            grid-row: 3 / 4;
+        .creator-owner-id {
+            grid-area: creator-owner-id;
+            font-size: 0.65em;
             justify-self: right;
-        }
-        .owner-id {
-            font-size: 0.7em;
-            grid-column: 6 / 7;
-            grid-row: 4 / 5;
-            justify-self: right;
-        }
-        .creator-id {
-            font-size: 0.7em;
-            grid-column: 6 / 7;
-            grid-row: 5 / 6;
-            justify-self: right;
+            overflow-inline: hidden;
         }
     }
 }

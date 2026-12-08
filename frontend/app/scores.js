@@ -11,6 +11,7 @@ import {
     selectedBeatmapId,
 } from "../app/settings.js";
 
+
 function buildRequest(top_by, mods_exact, mods_include, mods_exclude, beatmap_db_id) {
     return {
         score_sq_spec: {

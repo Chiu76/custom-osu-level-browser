@@ -37,6 +37,7 @@ async def query(request: BeatmapQueryRequest) -> BeatmapQueryResponse | None:
         count=count,
     )
 
+
 @router.post('/api/beatmap_query_count')
 async def count(request: BeatmapQueryRequest) -> BeatmapQueryCountResponse:
     async with AsyncSessionMaker() as session:
