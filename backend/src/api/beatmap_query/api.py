@@ -1,3 +1,4 @@
+import asyncio
 from fastapi import APIRouter
 
 from common.db import AsyncSessionMaker
@@ -8,51 +9,37 @@ from .schemas.requests import BeatmapQueryRequest, BeatmapQueryResponse, Beatmap
 
 router = APIRouter()
 
-# import asyncio
-# tasks: set[asyncio.Task] = set()
-# async def task_cancellation_test(request):
-#     try:
-#         async with AsyncSessionMaker() as session:
-#             query_task = asyncio.create_task(BeatmapQueryRepository.query(request, session))
-            
-#             if len(tasks) > 0:
-#                 for task in tasks: task.cancel()
-#                 tasks.clear()
-            
-#             tasks.add(query_task)
-
-#             rows = await query_task
-#             count = len(rows)
-        
-#         return BeatmapQueryResponse(
-#             rows=rows,
-#             count=count,
-#         )
-#     except asyncio.CancelledError:
-#         return None
-    
+tasks: set[asyncio.Task] = set()
 
 
 @router.post('/api/beatmap_query')
 async def query(request: BeatmapQueryRequest) -> BeatmapQueryResponse | None:
-    async with AsyncSessionMaker() as session:
-        rows = await BeatmapQueryRepository.query(request, session)
-        if len(rows) < request.limit:
-            count = len(rows)
-        else:
-            count = await BeatmapQueryRepository.count(request, session)
-    
+    try:
+        async with AsyncSessionMaker() as session:
+            task = asyncio.create_task(BeatmapQueryRepository.query(request, session))
+            
+            if len(tasks) > 0:
+                for t in tasks: t.cancel()
+                tasks.clear()
+            
+            tasks.add(task)
+
+            rows, count = await task
+    except asyncio.CancelledError:
+        if task.cancelled():
+            return None
+        raise
+    finally:
+        tasks.discard(task)
+
     return BeatmapQueryResponse(
         rows=rows,
         count=count,
     )
-
 
 @router.post('/api/beatmap_query_count')
 async def count(request: BeatmapQueryRequest) -> BeatmapQueryCountResponse:
     async with AsyncSessionMaker() as session:
         count = await BeatmapQueryRepository.count(request, session)
     
-    return BeatmapQueryCountResponse(
-        count=count,
-    )
+    return BeatmapQueryCountResponse(count=count)

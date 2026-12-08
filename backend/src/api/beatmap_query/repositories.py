@@ -1,3 +1,5 @@
+import asyncio
+
 from sqlalchemy import Select, select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -12,18 +14,27 @@ import api.beatmap_query.zzz_presentation as zzz_presentation
 
 class BeatmapQueryRepository:
     @classmethod
-    async def query(cls, request: BeatmapQueryRequest, session: AsyncSession) -> list[BeatmapQueryRow]:
+    async def query(cls, request: BeatmapQueryRequest, session: AsyncSession) -> tuple[list[BeatmapQueryRow], int]:
         beatmap_query_stmt = cls.get_beatmap_query_stmt(request.core_specs, request.presentation_specs)
 
-        beatmap_query_stmt = beatmap_query_stmt.limit(request.limit)
-        beatmap_query_stmt = beatmap_query_stmt.offset(request.offset)
-        
-        # print(beatmap_query_stmt)
+        results = (
+            await session.execute(
+                beatmap_query_stmt
+                    .limit(request.limit)
+                    .offset(request.offset)
+            )
+        ).mappings().all()
 
-        results = (await session.execute(beatmap_query_stmt)).mappings().all()
+        if len(results) < request.limit:
+            count = len(results)
+        else:
+            count = await session.scalar(
+                select(func.count())
+                .select_from(beatmap_query_stmt.subquery())
+            )
 
-        return [BeatmapQueryRow.model_validate(dict(result)) for result in results]
-
+        return [BeatmapQueryRow.model_validate(dict(result)) for result in results], count
+            
     
     @classmethod
     async def count(cls, request: BeatmapQueryRequest, session: AsyncSession) -> list[BeatmapQueryRow]:
