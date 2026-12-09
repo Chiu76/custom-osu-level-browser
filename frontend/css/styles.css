@@ -230,7 +230,7 @@
     .difficulty-name {
       grid-area: difficulty-name;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      font-weight: 550;
+      font-weight: 500;
       overflow: hidden;
     }
     .bpm-drain-time {
