@@ -6,6 +6,10 @@ import {
 
 export function BeatmapContainerHandler() {
     function onClickBeatmapRow(event) {
+        if (event.target.classList.contains("beatmap-set-id") || event.target.classList.contains("creator-owner-id")) {
+            return;
+        }
+
         const row = event.target.closest(".row");
 
         if (row.classList.contains("beatmap-set")) {

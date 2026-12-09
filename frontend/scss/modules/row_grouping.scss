@@ -23,12 +23,17 @@
         .name {
             grid-column: 3 / 4;
             grid-row: 2 / 3;
-            padding-inline: 1em;
+            padding-inline: 1rem;
         }
         .count {
             grid-column: 3 / 4;
             grid-row: 3 / 4;
-            padding-inline: 1em;
+            padding-inline: 1rem;
+            padding-block-start: 0.2rem;
+            font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
+            font-weight: 300;
+            font-size: 1.2em;
+
         }
     }
 }

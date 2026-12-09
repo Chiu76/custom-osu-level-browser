@@ -43,10 +43,7 @@ function RowBeatmap(beatmap) {
     li.appendChild(createElementClassContent("div", "difficulty-name", `[${beatmap.difficulty_name}]`));
     li.appendChild(createElementClassContent("div", "star-rating", `sr: ${beatmap.star_rating}*`));
     li.appendChild(createElementClassContent("div", "sub-star-ratings", `aim: ${beatmap.star_rating_aim}* / tap: ${beatmap.star_rating_speed}* / read: ${beatmap.star_rating_reading}*`));
-    // li.appendChild(createElementClassContent("div", "star-rating-aim", `${beatmap.star_rating_aim}* aim`));
-    // li.appendChild(createElementClassContent("div", "star-rating-tapping", `${beatmap.star_rating_speed}* tap`));
-    // li.appendChild(createElementClassContent("div", "star-rating-reading", `${beatmap.star_rating_reading}* read`));
-    li.appendChild(createElementClassContent("div", "bpm", `${beatmap.bpm} BPM`));
+    li.appendChild(createElementClassContent("div", "bpm-drain-time", `${beatmap.bpm} BPM / ${beatmap.drain_time}s`));
     li.appendChild(createElementClassContent("div", "ranked-year-month", `${beatmap.ranked_year} / ${monthIntFormatter(beatmap.ranked_month)}`));
     li.appendChild(createElementClassContent("div", "beatmap-set-id", `${beatmapId(beatmap)} / ${beatmapsetId(beatmap)}`));
     li.appendChild(createElementClassContent("div", "creator-owner-id", `${creatorId(beatmap)} / ${ownerId(beatmap)}`));
