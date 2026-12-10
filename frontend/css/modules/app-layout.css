@@ -37,7 +37,8 @@
     padding: 0;
     text-align: center;
     border: 1px dashed black;
-    background-color: deepskyblue;
+    font-weight: 400;
+    background-color: hsl(var(--hsl-h3));
   }
 }
 

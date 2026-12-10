@@ -43,6 +43,8 @@ export function BeatmapSortHandler() {
             setSort(
                 updateSortAtIndex(index, event.target.value, sortDir.innerText)
             ); 
+            sortSelect.style.width = `${event.target.value.length + 2}ch`;
+            console.log(sortSelect, sortSelect.style.width, event.target.value.length);
         });        
     }
 
@@ -62,7 +64,6 @@ export function BeatmapSortHandler() {
         instantiateSort("sort-fourth", 3);
 
         // default values
-        // todo: when reactive batching is implemented, these should be batched
         updateSortSelect("sort-primary", "artist");
         updateSortSelect("sort-secondary", "title");
         updateSortSelect("sort-third", "beatmapset_id");

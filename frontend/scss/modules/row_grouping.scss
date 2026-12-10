@@ -4,6 +4,7 @@
             display: grid;
             grid-template-columns: 1em 1em 4fr;
             grid-template-rows: repeat(4, 1fr);
+            background-color: hsl(var(--hsl-d4));
         }
         & * {
             pointer-events: none;
@@ -33,7 +34,6 @@
             font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
             font-weight: 300;
             font-size: 1.2em;
-
         }
     }
 }

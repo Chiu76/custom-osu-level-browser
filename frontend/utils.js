@@ -30,7 +30,7 @@ function monthIntFormatter(monthInt) {
 function createElementClassContent(type, className="", content="", displayNone=false) {
     const element = document.createElement(type);
     element.className = className;
-    element.textContent = content;
+    element.innerHTML = content;
     if (displayNone) element.style = "display: none";
     return element;
 }

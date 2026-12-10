@@ -1,4 +1,4 @@
-@layer reset, global, modules, utils;
+@layer reset, theme, global, modules, utils;
 @layer reset {
   *,
   *::before,
@@ -23,13 +23,44 @@
     height: auto;
   }
 }
+@layer theme {
+  :root {
+    --base-hue: 200deg;
+    --hsl-p: var(--base-hue),100%,50%;
+    --hsl-h1: var(--base-hue),100%,70%;
+    --hsl-h2: var(--base-hue),50%,45%;
+    --hsl-h3: var(--base-hue),35%,35%;
+    --hsl-c1: var(--base-hue),40%,100%;
+    --hsl-c2: var(--base-hue),40%,90%;
+    --hsl-l1: var(--base-hue),40%,80%;
+    --hsl-l2: var(--base-hue),40%,75%;
+    --hsl-l3: var(--base-hue),40%,70%;
+    --hsl-l4: var(--base-hue),40%,50%;
+    --hsl-d1: var(--base-hue),20%,35%;
+    --hsl-d2: var(--base-hue),20%,30%;
+    --hsl-d3: var(--base-hue),20%,25%;
+    --hsl-d4: var(--base-hue),20%,20%;
+    --hsl-d5: var(--base-hue),20%,15%;
+    --hsl-d6: var(--base-hue),20%,10%;
+    --hsl-f1: var(--base-hue),10%,60%;
+    --hsl-b1: var(--base-hue),10%,40%;
+    --hsl-b2: var(--base-hue),10%,30%;
+    --hsl-b3: var(--base-hue),10%,25%;
+    --hsl-b4: var(--base-hue),10%,20%;
+    --hsl-b5: var(--base-hue),10%,15%;
+    --hsl-b6: var(--base-hue),10%,10%;
+    accent-color: hsl(var(--hsl-p));
+    color-scheme: dark;
+  }
+}
 @layer global {
   :root {
     font-size: 1em;
   }
   body {
     font-family: Helvetica, Arial, sans-serif;
-    background-color: darkcyan;
+    background-color: hsl(var(--hsl-b6));
+    color: white;
   }
 }
 @layer modules {
@@ -71,7 +102,8 @@
     padding: 0;
     text-align: center;
     border: 1px dashed black;
-    background-color: deepskyblue;
+    font-weight: 400;
+    background-color: hsl(var(--hsl-h3));
   }
 }
 @layer modules {
@@ -80,6 +112,7 @@
     grid-template-columns: subgrid;
     grid-template-rows: 2em auto;
     row-gap: 0.4em;
+    background-color: hsl(var(--hsl-d4));
   }
   .settings > * {
     padding: 0.4em;
@@ -112,7 +145,7 @@
   @scope (#sort-selects) {
     :scope {
       display: flex;
-      gap: 0.3em;
+      gap: 0.8em;
     }
   }
   @scope (#attached-score-settings) {
@@ -158,6 +191,7 @@
       display: grid;
       grid-template-columns: 0.5fr 1fr 1fr 3fr 2fr 0.5fr;
       grid-template-rows: repeat(6, 1fr);
+      background-color: hsl(var(--hsl-d4));
     }
     .set-marker {
       grid-column: 2/3;
@@ -201,9 +235,10 @@
     :scope {
       position: relative;
       display: grid;
-      grid-template-columns: 0.5fr 1fr 1fr 1fr 1fr 2fr 1fr 1em;
-      grid-template-rows: 1fr repeat(4, 1.35em) 0.4fr;
-      grid-template-areas: ". grade . . . . . ." ". grade title title title beatmap-set-id beatmap-set-id ." ". grade artist artist artist creator-owner-id creator-owner-id ." ". grade difficulty-name difficulty-name difficulty-name . . ." ". accuracy . bpm-drain-time star-rating sub-star-ratings ranked-year-month ." ". . . . . . . .";
+      grid-template-columns: 0.5fr 1fr 1fr 1fr 0.5fr 1fr 1fr 1fr 1em;
+      grid-template-rows: 1fr 1.6em repeat(3, 1.35em) 0.4fr;
+      grid-template-areas: ". grade    .               .               .               .                   .               .                  ." ". grade    title           title           title           .                   beatmap-set-id   beatmap-set-id    ." ". grade    artist          artist          artist          star-rating-aim     creator-owner-id creator-owner-id  ." ". grade    difficulty-name .               .               star-rating-tapping drain-time       .                 ." ". accuracy .               .               star-rating     star-rating-reading bpm              ranked-year-month ." ". .        .               .               .               .                   .                .                 .";
+      background-color: hsl(var(--hsl-d4));
     }
     .grade {
       grid-area: grade;
@@ -219,12 +254,14 @@
       grid-area: title;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       font-weight: 500;
+      font-size: 1.2em;
       overflow: hidden;
     }
     .artist {
       grid-area: artist;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       font-weight: 500;
+      font-size: 0.9em;
       overflow: hidden;
     }
     .difficulty-name {
@@ -233,35 +270,52 @@
       font-weight: 500;
       overflow: hidden;
     }
-    .bpm-drain-time {
-      grid-area: bpm-drain-time;
+    .bpm {
+      grid-area: bpm;
       font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
-      font-size: 0.9em;
+      font-size: 0.85em;
       font-weight: 350;
+      justify-self: left;
     }
     .drain-time {
       grid-area: drain-time;
       font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
-      font-size: 0.9em;
+      font-size: 0.85em;
       font-weight: 350;
+      justify-self: left;
     }
     .star-rating {
       grid-area: star-rating;
       font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
-      font-size: 0.9em;
+      font-size: 0.85em;
+      font-weight: 350;
+      justify-self: right;
+    }
+    .star-rating-aim {
+      grid-area: star-rating-aim;
+      font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
+      font-size: 0.85em;
       font-weight: 350;
       justify-self: center;
     }
-    .sub-star-ratings {
-      grid-area: sub-star-ratings;
+    .star-rating-tapping {
+      grid-area: star-rating-tapping;
       font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
-      font-size: 0.9em;
+      font-size: 0.85em;
       font-weight: 350;
+      justify-self: center;
+    }
+    .star-rating-reading {
+      grid-area: star-rating-reading;
+      font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
+      font-size: 0.85em;
+      font-weight: 350;
+      justify-self: center;
     }
     .ranked-year-month {
       grid-area: ranked-year-month;
       font-family: Bahnschrift, "Arial Narrow", Arial, Helvetica, sans-serif;
-      font-size: 0.9em;
+      font-size: 0.85em;
       font-weight: 350;
       justify-self: right;
     }
@@ -291,6 +345,7 @@
       display: grid;
       grid-template-columns: 0.5fr [one] 1fr [two] auto [three] 1fr [four] 2fr [five] 0.5fr;
       grid-template-rows: repeat(5, 1fr);
+      background-color: hsl(var(--hsl-d4));
     }
     & * {
       pointer-events: none;
@@ -345,6 +400,7 @@
       display: grid;
       grid-template-columns: 1em 1em 4fr;
       grid-template-rows: repeat(4, 1fr);
+      background-color: hsl(var(--hsl-d4));
     }
     & * {
       pointer-events: none;
@@ -398,10 +454,14 @@
     outline-offset: -5px;
   }
   .dir {
-    cursor: pointer;
-    background-color: whitesmoke;
+    cursor: default;
+    background-color: #2b2a33;
     padding: 2.5px;
-    border-radius: 5%;
+    border: 1px solid ButtonBorder;
+    border-radius: 15%;
+  }
+  .dir:hover {
+    background-color: hsl(var(--hsl-b1));
   }
   .settings-same-line {
     display: flex;

@@ -9,7 +9,7 @@
 <body>
     <main class="app-layout">
         <div class="settings">
-            <h2>Settings</h2>
+            <h2>settings</h2>
             <div class="score-settings">
                 <div id="attached-score-settings">
                     <div id="attached-score-mod-filter">
@@ -31,55 +31,60 @@
                 </div>
             </div>
             <div class="beatmap-settings">
-                <div id="sort-selects">
-                    <span>Sort: </span>
-                    <span id="sort-primary">
-                        <select></select>
-                        <span class="dir"></span>
-                    </span>
-                    <span id="sort-secondary">
-                        <select></select>
-                        <span class="dir"></span>
-                    </span>
-                    <span id="sort-third">
-                        <select></select>
-                        <span class="dir"></span>
-                    </span>
-                    <span id="sort-fourth">
-                        <select></select>
-                        <span class="dir"></span>
-                    </span>
-                </div>
                 <div class="settings-same-line">
-                    <span id="beatmap-search-filter">
+                    <div id="sort-selects">
+                        <span>Sort: </span>
+                        <span id="sort-primary">
+                            <select></select>
+                            <span class="dir"></span>
+                        </span>
+                        <span id="sort-secondary">
+                            <select></select>
+                            <span class="dir"></span>
+                        </span>
+                        <span id="sort-third">
+                            <select></select>
+                            <span class="dir"></span>
+                        </span>
+                        <span id="sort-fourth">
+                            <select></select>
+                            <span class="dir"></span>
+                        </span>
+                    </div>
+
+                    <div id="disable-beatmap-sets">
+                        <span> Disable grouping into sets: </span>
+                        <input type="checkbox">
+                    </div>
+
+                </div>
+
+                <!-- <div id="sketchpad">
+                    <span>Sketchpad: </span>
+                    <input
+                        placeholder="Prepare Filters.."
+                    />
+                </div> -->
+
+                <div id="show-beatmaps">
+                    <span> Show beatmaps: </span>
+                </div>
+                
+                <div class="settings-same-line">
+                    <div id="star-rating-mods">
+                        <span>Star ratings: </span>
+                        <select></select>
+                    </div>
+                    <div id="beatmap-search-filter">
                         <span>Search/Filter: </span>
                         <input
                             placeholder="Search/Filter beatmaps.."
                         />
-                    </span>
-                    <span id="sketchpad">
-                        <span>Sketchpad: </span>
-                        <input
-                            placeholder="Prepare Filters.."
-                        />
-                    </span>
-                </div>
-                <div id="disable-beatmap-sets">
-                    <span> Disable grouping into sets: </span>
-                    <input type="checkbox">
-                </div>
-                <div id="show-beatmaps">
-                    <span> Show beatmaps: </span>
-                </div>
-                <div class="settings-same-line">
-                    <span id="star-rating-mods">
-                        <span>Show star ratings for: </span>
-                        <select></select>
-                    </span>
-                    <span id="limit-shown-beatmaps">
+                    </div>
+                    <div id="limit-shown-beatmaps">
                         <span>Limit shown beatmaps: </span>
                         <input type="number" min="0" max="1000000" dir="rtl">
-                    </span>
+                    </div>
                 </div>
                 
             </div>
@@ -114,15 +119,15 @@
             </div>
         </div>
         <div class="scores">
-            <h2>Scores</h2>
+            <h2>scores</h2>
             <ul class="list" id="score-list-container"></ul>
         </div>
         <div class="beatmaps">
-            <h2>Beatmaps <span id="beatmaps-count"></span></h2>
+            <h2>beatmaps <span id="beatmaps-count"></span></h2>
             <ul class="list" id="beatmap-list-container"></ul>
         </div>
         <div class="groupings">
-            <h2>Groupings</h2>
+            <h2>groupings</h2>
             <ul class="list" id="grouping-list-container"></ul>
         </div>
     </main>

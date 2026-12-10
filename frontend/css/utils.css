@@ -19,10 +19,14 @@
     outline-offset: -5px;
   }
   .dir {
-    cursor: pointer;
-    background-color: whitesmoke;
+    cursor: default;
+    background-color: #2b2a33;
     padding: 2.5px;
-    border-radius: 5%;
+    border: 1px solid ButtonBorder;
+    border-radius: 15%;
+  }
+  .dir:hover {
+    background-color: hsl(var(--hsl-b1));
   }
   .settings-same-line {
     display: flex;

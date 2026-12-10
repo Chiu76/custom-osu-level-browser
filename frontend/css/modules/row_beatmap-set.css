@@ -4,6 +4,7 @@
       display: grid;
       grid-template-columns: 0.5fr 1fr 1fr 3fr 2fr 0.5fr;
       grid-template-rows: repeat(6, 1fr);
+      background-color: hsl(var(--hsl-d4));
     }
     .set-marker {
       grid-column: 2/3;

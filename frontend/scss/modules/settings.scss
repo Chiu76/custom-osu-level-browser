@@ -4,6 +4,8 @@
         grid-template-columns: subgrid;
         grid-template-rows: 2em auto;
         row-gap: 0.4em;
+        
+        background-color: hsl(var(--hsl-d4));
 
         & > * {
             padding: 0.4em;
@@ -42,7 +44,7 @@
     @scope (#sort-selects) {
         :scope {
             display: flex;
-            gap: 0.3em;
+            gap: 0.8em;
         }
     }
 

@@ -4,7 +4,8 @@
   }
   body {
     font-family: Helvetica, Arial, sans-serif;
-    background-color: darkcyan;
+    background-color: hsl(var(--hsl-b6));
+    color: white;
   }
 }
 
