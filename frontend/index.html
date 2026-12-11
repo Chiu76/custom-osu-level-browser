@@ -2,7 +2,7 @@
 <html lang="en-US">
 <head>
 <link rel="shortcut icon" href="#">
-<link href="css/styles.css" rel="stylesheet" type="text/css" />
+<link href="styles/css/index.css" rel="stylesheet" type="text/css" />
 <script src="./vendor/virtualized-list/virtualized-list.js"></script>
 <script src="./index.js" type="module"></script>
 </head>
@@ -31,9 +31,9 @@
                 </div>
             </div>
             <div class="beatmap-settings">
-                <div class="settings-same-line">
-                    <div id="sort-selects">
-                        <span>Sort: </span>
+                <div class="settings-item">
+                    <div class="settings-item__label">Sort</div>
+                    <div class="settings-item__content__max-width" id="sort-selects">
                         <span id="sort-primary">
                             <select></select>
                             <span class="dir"></span>
@@ -51,42 +51,29 @@
                             <span class="dir"></span>
                         </span>
                     </div>
-
-                    <div id="disable-beatmap-sets">
-                        <span> Disable grouping into sets: </span>
-                        <input type="checkbox">
-                    </div>
-
                 </div>
-
-                <!-- <div id="sketchpad">
-                    <span>Sketchpad: </span>
-                    <input
-                        placeholder="Prepare Filters.."
-                    />
-                </div> -->
-
-                <div id="show-beatmaps">
-                    <span> Show beatmaps: </span>
+                <div class="settings-item" id="show-beatmaps">
+                    <span class="settings-item__label">Show beatmaps</span>
+                    <div class="settings-item__content__auto-width"></div>
                 </div>
-                
+                <div class="settings-item" id="star-rating-mods">
+                    <div class="settings-item__label">Star ratings</div>
+                    <select class="settings-item__content__auto-width"></select>
+                </div>
+                <div class="settings-item" id="beatmap-search-filter">
+                    <div class="settings-item__label">Search/Filter</div>
+                    <input class="settings-item__content__max-width" placeholder="Search/Filter beatmaps.."/>
+                </div>
                 <div class="settings-same-line">
-                    <div id="star-rating-mods">
-                        <span>Star ratings: </span>
-                        <select></select>
-                    </div>
-                    <div id="beatmap-search-filter">
-                        <span>Search/Filter: </span>
-                        <input
-                            placeholder="Search/Filter beatmaps.."
-                        />
+                    <div id="disable-beatmap-sets">
+                        <span>Disable grouping into sets: </span>
+                        <input type="checkbox">
                     </div>
                     <div id="limit-shown-beatmaps">
                         <span>Limit shown beatmaps: </span>
                         <input type="number" min="0" max="1000000" dir="rtl">
                     </div>
                 </div>
-                
             </div>
             <div class="grouping-settings">
                 <div>

@@ -1,6 +1,6 @@
 import { createSignal } from "../reactive.js";
 import { schemas } from "../utils.js";
-import { SelectHandler } from "./SelectHandler.js";
+import { SelectHandler } from "../handlers/SelectHandler.js";
 
 export function GroupingTypeHandler() {
     const [groupingType, setGroupingType] = createSignal();

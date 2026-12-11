@@ -27,7 +27,7 @@
             grid-column: 2 / 3;
             display: flex;
             flex-direction: column;
-            gap: 0.1em;
+            gap: 0.3em;
             padding-inline: 2em;
             justify-content: space-between; 
         }
@@ -41,11 +41,33 @@
         }
     }
 
-    @scope (#sort-selects) {
-        :scope {
-            display: flex;
-            gap: 0.8em;
+    .settings-same-line {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .settings-item {
+        display: flex;
+        align-items: center;
+
+        .settings-item__label {
+            flex-basis: 15%;
+            flex-grow: 0;
         }
+        .settings-item__content__max-width {
+            flex-basis: 0%;
+            flex-grow: 1;
+        }
+        .settings-item__content__auto-width {
+            flex-basis: auto;
+            flex-grow: 0;
+        }
+    }
+
+    #sort-selects {
+        display: flex;
+        align-items: center;
+        gap: 1em;   
     }
 
     @scope (#attached-score-settings) {
@@ -58,14 +80,6 @@
         #attached-score-mod-filter input {
             width: 16ch;
         }
-    }
-
-    #beatmap-search-filter input {
-        width: 35ch;
-    }
-
-    #sketchpad input {
-        width: 35ch;
     }
 
     #limit-shown-beatmaps input {

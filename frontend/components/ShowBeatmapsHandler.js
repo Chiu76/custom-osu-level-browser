@@ -1,5 +1,5 @@
 import { schemas } from "../utils.js";
-import { RadioHandler } from "./RadioHandler.js";
+import { RadioHandler } from "../handlers/RadioHandler.js";
 
 export function ShowBeatmapsHandler() {    
     const showBeatmapsValues = schemas["AttachedScoreSpec"]["properties"]["show_beatmaps"]["enum"];

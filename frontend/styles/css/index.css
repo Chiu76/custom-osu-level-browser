@@ -62,6 +62,31 @@
     background-color: hsl(var(--hsl-b6));
     color: white;
   }
+  .dir {
+    cursor: default;
+    background-color: #2b2a33;
+    padding: 2.5px;
+    border: 1px solid ButtonBorder;
+    border-radius: 15%;
+  }
+  .dir:hover {
+    background-color: hsl(var(--hsl-b1));
+  }
+  input[type=radio] {
+    display: none;
+  }
+  input[type=radio] + label {
+    color: hsl(var(--hsl-l1));
+    padding-inline: 0.4em;
+  }
+  input[type=radio]:checked + label {
+    color: hsl(var(--hsl-c1));
+    font-weight: 600;
+  }
+  input[type=radio]:hover + label {
+    cursor: pointer;
+    text-decoration: underline;
+  }
 }
 @layer modules {
   .app-layout {
@@ -131,7 +156,7 @@
     grid-column: 2/3;
     display: flex;
     flex-direction: column;
-    gap: 0.1em;
+    gap: 0.3em;
     padding-inline: 2em;
     justify-content: space-between;
   }
@@ -142,11 +167,30 @@
     gap: 0.1em;
     justify-content: space-between;
   }
-  @scope (#sort-selects) {
-    :scope {
-      display: flex;
-      gap: 0.8em;
-    }
+  .settings-same-line {
+    display: flex;
+    justify-content: space-between;
+  }
+  .settings-item {
+    display: flex;
+    align-items: center;
+  }
+  .settings-item .settings-item__label {
+    flex-basis: 15%;
+    flex-grow: 0;
+  }
+  .settings-item .settings-item__content__max-width {
+    flex-basis: 0%;
+    flex-grow: 1;
+  }
+  .settings-item .settings-item__content__auto-width {
+    flex-basis: auto;
+    flex-grow: 0;
+  }
+  #sort-selects {
+    display: flex;
+    align-items: center;
+    gap: 1em;
   }
   @scope (#attached-score-settings) {
     :scope {
@@ -158,31 +202,10 @@
       width: 16ch;
     }
   }
-  #beatmap-search-filter input {
-    width: 35ch;
-  }
-  #sketchpad input {
-    width: 35ch;
-  }
   #limit-shown-beatmaps input {
     field-sizing: content;
     min-width: 1ch;
     max-width: 12ch;
-  }
-}
-@layer modules {
-  @scope (ul.list) to (li > *) {
-    :scope {
-      block-size: calc(100% - 2em);
-      overflow: auto;
-      margin: 0;
-      padding: 0;
-      list-style-type: none;
-    }
-    li {
-      height: 6em;
-      border: 1px dashed black;
-    }
   }
 }
 @layer modules {
@@ -453,20 +476,19 @@
     outline: 5px inset rgb(162, 42, 42);
     outline-offset: -5px;
   }
-  .dir {
-    cursor: default;
-    background-color: #2b2a33;
-    padding: 2.5px;
-    border: 1px solid ButtonBorder;
-    border-radius: 15%;
-  }
-  .dir:hover {
-    background-color: hsl(var(--hsl-b1));
-  }
-  .settings-same-line {
-    display: flex;
-    justify-content: space-between;
+  @scope (ul.list) to (li > *) {
+    :scope {
+      block-size: calc(100% - 2em);
+      overflow: auto;
+      margin: 0;
+      padding: 0;
+      list-style-type: none;
+    }
+    li {
+      height: 6em;
+      border: 1px dashed black;
+    }
   }
 }
 
-/*# sourceMappingURL=styles.css.map */
+/*# sourceMappingURL=index.css.map */

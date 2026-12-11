@@ -1,11 +1,12 @@
 import { createSignal } from "../reactive.js";
 
+import { SearchHandler } from "../handlers/SearchHandler.js";
+import { CheckboxHandler } from "../handlers/CheckboxHandler.js";
+
 import { BeatmapSearchFilterHandler } from "../components/BeatmapSearchFilterHandler.js";
 import { BeatmapSortHandler } from "../components/BeatmapSortHandler.js";
-import { SearchHandler } from "../components/SearchHandler.js";
 import { GroupingTypeHandler } from "../components/GroupingTypeHandler.js";
 import { ScoreTopByHandler } from "../components/ScoreTopByHandler.js";
-import { CheckboxHandler } from "../components/CheckboxHandler.js";
 import { ShowBeatmapsHandler } from "../components/ShowBeatmapsHandler.js";
 import { ModFilterHandler } from "../components/ModFilterHandler.js";
 import { StarRatingModsHandler } from "../components/StarRatingModsHandler.js";

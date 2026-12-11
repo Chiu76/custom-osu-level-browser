@@ -1,0 +1,41 @@
+@layer global {
+    :root {
+        font-size: 1em;
+    }
+
+    body {
+        font-family: Helvetica, Arial, sans-serif;
+        background-color: hsl(var(--hsl-b6));
+        color: white;
+    }
+
+    .dir {
+        cursor: default;
+        background-color: #2b2a33;
+        padding: 2.5px;
+        border: 1px solid ButtonBorder;
+        border-radius: 15%;
+    }
+    .dir:hover {
+        background-color: hsl(var(--hsl-b1));
+    }
+
+    input[type="radio"] {
+        display: none;
+    }
+
+    input[type="radio"] + label {
+        color: hsl(var(--hsl-l1));
+        padding-inline: 0.4em;
+    }
+
+    input[type="radio"]:checked + label {
+        color: hsl(var(--hsl-c1));
+        font-weight: 600;
+    }
+
+    input[type="radio"]:hover + label {
+        cursor: pointer;
+        text-decoration: underline;
+    }
+}

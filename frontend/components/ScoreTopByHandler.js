@@ -1,7 +1,7 @@
 import { createSignal } from "../reactive.js";
 import { schemas } from "../utils.js";
-import { SelectHandler } from "./SelectHandler.js";
-import { DirHandler } from "./DirHandler.js";
+import { SelectHandler } from "../handlers/SelectHandler.js";
+import { DirHandler } from "../handlers/DirHandler.js";
 
 export function ScoreTopByHandler(parentId) {
     const [attachedScoreTopBy, setAttachedScoreTopBy] = createSignal();

@@ -23,20 +23,18 @@
         outline-offset: -5px;
     }
 
-    .dir {
-        cursor: default;
-        background-color: #2b2a33;
-        padding: 2.5px;
-        border: 1px solid ButtonBorder;
-        border-radius: 15%;
+    @scope (ul.list) to (li > *) {
+        :scope {
+            block-size: calc(100% - 2em);
+            overflow: auto;
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
 
-    }
-    .dir:hover {
-        background-color: hsl(var(--hsl-b1));
-    }
-
-    .settings-same-line {
-        display: flex;
-        justify-content: space-between;
+        li {
+            height: 6em;
+            border: 1px dashed black;
+        }
     }
 }
