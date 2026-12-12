@@ -31,7 +31,6 @@ export function ModFilterHandler() {
             if (filter.startsWith("+") || filter.startsWith("-")) {
                 modifier = filter.substr(0, 1);
                 filter = filter.slice(1);
-                console.log(modifier, filter);
             }
 
             if (!assertMod(filter)) {

@@ -6,7 +6,7 @@
     display: unset;
   }
   .highlighted {
-    background-color: rgb(210, 149, 16);
+    background-color: hsl(var(--hsl-d1));
   }
   .inner-outline-red {
     border: unset;

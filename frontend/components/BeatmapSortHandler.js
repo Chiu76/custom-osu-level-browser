@@ -44,7 +44,6 @@ export function BeatmapSortHandler() {
                 updateSortAtIndex(index, event.target.value, sortDir.innerText)
             ); 
             sortSelect.style.width = `${event.target.value.length + 2}ch`;
-            console.log(sortSelect, sortSelect.style.width, event.target.value.length);
         });        
     }
 

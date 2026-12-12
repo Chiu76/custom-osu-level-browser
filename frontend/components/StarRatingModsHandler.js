@@ -1,7 +1,5 @@
 import { createSignal } from "../reactive.js";
-import { schemas } from "../utils.js";
 import { SelectHandler } from "../handlers/SelectHandler.js";
-import { DirHandler } from "../handlers/DirHandler.js";
 
 export function StarRatingModsHandler() {
     const [starRatingMods, setStarRatingMods] = createSignal();
@@ -16,14 +14,14 @@ export function StarRatingModsHandler() {
         "DTHR": ["dt", "hr"],
     }
 
-    function selectOnChange(field) {
+    function onChange(field) {
         setStarRatingMods(modsValues[field]);
     }
 
     function init() {
-        SelectHandler().init(selectElement, selectOnChange, Object.keys(modsValues));
+        SelectHandler().init(selectElement, onChange, Object.keys(modsValues));
 
-        selectOnChange(selectElement.value);
+        onChange(selectElement.value);
 
         return [starRatingMods, setStarRatingMods]
     }

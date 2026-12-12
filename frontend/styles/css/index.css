@@ -180,11 +180,13 @@
     flex-basis: 15%;
     flex-grow: 0;
     flex-shrink: 0;
+    font-size: 0.95em;
   }
   .settings-item .settings-item__label-30 {
     flex-basis: 30%;
     flex-grow: 0;
     flex-shrink: 0;
+    font-size: 0.95em;
   }
   .settings-item .settings-item__content__max-width {
     flex-basis: 0%;
@@ -489,7 +491,7 @@
     display: unset;
   }
   .highlighted {
-    background-color: rgb(210, 149, 16);
+    background-color: hsl(var(--hsl-d1));
   }
   .inner-outline-red {
     border: unset;

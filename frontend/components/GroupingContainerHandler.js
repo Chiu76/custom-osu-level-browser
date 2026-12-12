@@ -17,7 +17,6 @@ export function GroupingContainerHandler() {
 
     function clearActiveGrouping() {
         const selectedElements = selectedGroupings().map((source) => document.getElementById(source));
-        console.log(selectedElements);
         for (let element of selectedElements) {
             // element can be null when a different grouping type is selected, hence no element to remove hidden class
             if (element != null) {

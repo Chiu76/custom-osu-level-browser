@@ -7,22 +7,22 @@ export function RadioHandler(parentId) {
     const radioParent = document.getElementById(parentId);
     const radioInputs = radioParent.getElementsByTagName("input");
 
-    function init(values, name) {
-        for (const value of values) {
-            const input = document.createElement("input");
-            input.type = "radio";
-            input.name = name;
-            input.value = value;
-            input.id = name.concat("-", value);
+    function init(labelValues, name, onChange) {
+        for (const [label, value] of labelValues) {
+            const inputElement = document.createElement("input");
+            inputElement.type = "radio";
+            inputElement.name = name;
+            inputElement.value = value;
+            inputElement.id = name.concat("-", value);
 
-            const label = document.createElement("label");
-            label.htmlFor = name.concat("-", value);
-            label.innerText = value;
+            const labelElement = document.createElement("label");
+            labelElement.htmlFor = name.concat("-", value);
+            labelElement.innerText = label;
 
-            input.addEventListener("change", (event) => setRadio(event.target.value));
+            inputElement.addEventListener("change", (event) => setRadio(event.target.value));
             
-            radioParent.appendChild(input)
-            radioParent.appendChild(label)
+            radioParent.appendChild(inputElement)
+            radioParent.appendChild(labelElement)
         }
 
         radioInputs[0].checked = true;
