@@ -12,27 +12,40 @@
             <h2>settings</h2>
             <div class="score-settings">
                 <div id="attached-score-settings">
-                    <div id="attached-score-mod-filter">
-                        <span>Attached score mods filter: </span>
-                        <input
-                            placeholder="Filter by mods.."
-                        />
+                    <div style="text-decoration: underline; font-size: 0.9em; padding-bottom: 0.2em;">Attached scores</div>
+                    <div class="settings-item" id="attached-score-top-by">
+                        <div class="settings-item__label-30">Top-by</div>
+                        <div class="settings-item__content__max-width-sub-flex">
+                            <select></select>
+                            <div class="dir"></div>
+                        </div>
                     </div>
-                    <div id="attached-score-top-by">
-                        <span>Attached score top-by criteria: </span>
-                        <select></select>
-                        <span class="dir"></span>
+                    <div class="settings-item" id="attached-score-mod-filter">
+                        <div class="settings-item__label-30">Mods filter</div>
+                        <input class="settings-item__content__max-width" placeholder="Filter by mods.."/>
                     </div>
                 </div>
-                <div id="score-sort-by">
-                    <span>Sort scores by: </span>
-                    <select></select>
-                    <span class="dir"></span>
+                <div class="settings-item" id="score-sort-by">
+                    <div class="settings-item__label-30">Sort scores</div>
+                    <div class="settings-item__content__max-width-sub-flex">
+                        <select></select>
+                        <div class="dir"></div>
+                    </div>
                 </div>
             </div>
             <div class="beatmap-settings">
+                <div class="settings-same-line">
+                    <div id="disable-beatmap-sets">
+                        <span>Disable grouping into sets: </span>
+                        <input type="checkbox">
+                    </div>
+                    <div id="limit-shown-beatmaps">
+                        <span>Limit shown beatmaps: </span>
+                        <input type="number" min="0" max="1000000" dir="rtl">
+                    </div>
+                </div>
                 <div class="settings-item">
-                    <div class="settings-item__label">Sort</div>
+                    <div class="settings-item__label-15">Sort</div>
                     <div class="settings-item__content__max-width" id="sort-selects">
                         <span id="sort-primary">
                             <select></select>
@@ -53,55 +66,47 @@
                     </div>
                 </div>
                 <div class="settings-item" id="show-beatmaps">
-                    <span class="settings-item__label">Show beatmaps</span>
+                    <span class="settings-item__label-15">Show beatmaps</span>
                     <div class="settings-item__content__auto-width"></div>
                 </div>
                 <div class="settings-item" id="star-rating-mods">
-                    <div class="settings-item__label">Star ratings</div>
+                    <div class="settings-item__label-15">Star ratings</div>
                     <select class="settings-item__content__auto-width"></select>
                 </div>
                 <div class="settings-item" id="beatmap-search-filter">
-                    <div class="settings-item__label">Search/Filter</div>
+                    <div class="settings-item__label-15">Search/Filter</div>
                     <input class="settings-item__content__max-width" placeholder="Search/Filter beatmaps.."/>
-                </div>
-                <div class="settings-same-line">
-                    <div id="disable-beatmap-sets">
-                        <span>Disable grouping into sets: </span>
-                        <input type="checkbox">
-                    </div>
-                    <div id="limit-shown-beatmaps">
-                        <span>Limit shown beatmaps: </span>
-                        <input type="number" min="0" max="1000000" dir="rtl">
-                    </div>
                 </div>
             </div>
             <div class="grouping-settings">
+                <div id="show-selected-counts">
+                    <span>Show selected counts:</span>
+                    <input type="checkbox">
+                </div>
                 <div>
-                    <div>
-                        <span>Selected source(s): </span>
-                        <span id="active-sources">(none)</span>
-                        <button type="button" onload="" onclick="clearActiveSource()">clear</button>
+                    <div class="settings-item">
+                        <div class="settings-item__label-30">Sources</div>
+                        <div class="settings-item__content__max-width-sub-flex">
+                            <div id="active-sources">(none)</div>
+                            <button type="button" onload="" onclick="clearActiveSource()">clear</button>
+                        </div>
                     </div>
-                    <div>
-                        <span>Selected grouping(s): </span>
-                        <span id="active-groupings">(none)</span>
-                        <button type="button" onclick="clearActiveGrouping()">clear</button>
+                    <div class="settings-item">
+                        <div class="settings-item__label-30">Groupings</div>
+                        <div class="settings-item__content__max-width-sub-flex">
+                            <div id="active-groupings">(none)</div>
+                            <button type="button" onclick="clearActiveGrouping()">clear</button>
+                        </div>
                     </div>
                 </div>
-                <div id="grouping-search">
-                    <span>Search: </span>
-                    <input
-                        placeholder="Search groupings.."
-                    />
-                </div>
-                <div id="grouping-type-select">
-                    <span>Grouping type: </span>
-                    <select></select>
+                <div class="settings-item" id="grouping-type-select">
+                    <div class="settings-item__label-30">Type</div>
+                    <select class="settings-item__content__auto-width"></select>
                     <!-- <div class="dir"></div> -->
                 </div>
-                <div id="show-selected-counts">
-                    <span> Show selected counts: </span>
-                    <input type="checkbox">
+                <div class="settings-item" id="grouping-search">
+                    <div class="settings-item__label-30">Search</div>
+                    <input class="settings-item__content__max-width" placeholder="Search groupings.." />
                 </div>
             </div>
         </div>
