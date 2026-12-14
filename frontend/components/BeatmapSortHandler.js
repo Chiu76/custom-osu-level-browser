@@ -5,7 +5,7 @@ import { schemas } from "../utils.js";
 export function BeatmapSortHandler() {
     const [sort, setSort] = createSignal([]);
  
-    const fieldValues = schemas["Sort"]["properties"]["field"]["anyOf"][0]["enum"].sort();
+    const fieldValues = schemas["Sort"]["properties"]["field"]["anyOf"][0]["enum"]; //.sort();
     
     function updateSortSelect(parentId, value) {
         const sortSelect = document.getElementById(parentId).getElementsByTagName("select")[0];

@@ -56,7 +56,7 @@ FILTER_SORT_FIELDS = Literal[
     
     'star_rating',
     'star_rating_aim',
-    'star_rating_speed',
+    'star_rating_tapping',
     'star_rating_reading',
 
     
@@ -95,7 +95,6 @@ FILTER_SORT_FIELDS_ALTERNATIVES = Literal[
     
     'sr',
     'sr_aim',
-    'sr_speed',
     'sr_tapping',
     'sr_tap',
     'sr_reading',
@@ -103,7 +102,6 @@ FILTER_SORT_FIELDS_ALTERNATIVES = Literal[
 
     'stars',
     'stars_aim',
-    'stars_speed',
     'stars_tapping',
     'stars_tap',
     'stars_reading',
@@ -153,7 +151,7 @@ def get_beatmap_filter_columns() -> dict[str, InstrumentedAttribute]:
 
         'star_rating': BeatmapStarRating.star_rating,
         'star_rating_aim': BeatmapStarRating.star_rating_aim,
-        'star_rating_speed': BeatmapStarRating.star_rating_speed,
+        'star_rating_tapping': BeatmapStarRating.star_rating_speed,
         'star_rating_reading': BeatmapStarRating.star_rating_reading,
 
 
@@ -172,7 +170,6 @@ def get_beatmap_filter_columns() -> dict[str, InstrumentedAttribute]:
 
         'sr': BeatmapStarRating.star_rating,
         'sr_aim': BeatmapStarRating.star_rating_aim,
-        'sr_speed': BeatmapStarRating.star_rating_speed,
         'sr_tapping': BeatmapStarRating.star_rating_speed,
         'sr_tap': BeatmapStarRating.star_rating_speed,
         'sr_reading': BeatmapStarRating.star_rating_reading,
@@ -181,7 +178,6 @@ def get_beatmap_filter_columns() -> dict[str, InstrumentedAttribute]:
 
         'stars': BeatmapStarRating.star_rating,
         'stars_aim': BeatmapStarRating.star_rating_aim,
-        'stars_speed': BeatmapStarRating.star_rating_speed,
         'stars_tapping': BeatmapStarRating.star_rating_speed,
         'stars_tap': BeatmapStarRating.star_rating_speed,
         'stars_reading': BeatmapStarRating.star_rating_reading,
@@ -217,7 +213,7 @@ def get_beatmap_sort_columns(core_sq: Subquery) -> dict[str, InstrumentedAttribu
 
         'star_rating': core_sq.c.star_rating,
         'star_rating_aim': core_sq.c.star_rating_aim,
-        'star_rating_speed': core_sq.c.star_rating_speed,
+        'star_rating_tapping': core_sq.c.star_rating_speed,
         'star_rating_reading': core_sq.c.star_rating_reading,
 
 
@@ -236,7 +232,6 @@ def get_beatmap_sort_columns(core_sq: Subquery) -> dict[str, InstrumentedAttribu
 
         'sr': core_sq.c.star_rating,
         'sr_aim': core_sq.c.star_rating_aim,
-        'sr_speed': core_sq.c.star_rating_speed,
         'sr_tapping': core_sq.c.star_rating_speed,
         'sr_tap': core_sq.c.star_rating_speed,
         'sr_reading': core_sq.c.star_rating_reading,
@@ -245,7 +240,6 @@ def get_beatmap_sort_columns(core_sq: Subquery) -> dict[str, InstrumentedAttribu
 
         'stars': core_sq.c.star_rating,
         'stars_aim': core_sq.c.star_rating_aim,
-        'stars_speed': core_sq.c.star_rating_speed,
         'stars_tapping': core_sq.c.star_rating_speed,
         'stars_tap': core_sq.c.star_rating_speed,
         'stars_reading': core_sq.c.star_rating_reading,
